@@ -4,274 +4,326 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HIATUS</title>
-<meta name="description" content="HIATUS is a nonprofit production company that adapts stage plays into films, pairing working film and television professionals with protégés for hands-on mentorship.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · shape: Feature Stack · genre: atmospheric · theme: brand · redesign: full · copy: verbatim
- * paper: oklch(14% 0.02 260) · accent: oklch(70% 0.11 80) · display: Montserrat · body: Montserrat · hero: Poster · nav: floating pill · footer: statement · signature: the empty chair, full bleed, and the four seats that close the page
- * axes: dark/geometric-sans/warm · posture: Poster · contrast: pass · fold: pass · draw: aed3fb · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a dark film page could be any studio; the empty chair leads and the close is four seats to take, which only HIATUS would say */
-/* Hallmark · swap footer letter close for statement · the page has no signatory, and the Shakespeare line the founders chose is its natural last word */
-/* Hallmark · waive 39b · button.card holds a 4:5 headshot, name and role · each advisory board portrait opens that person's bio, so the whole headshot is the target */
-/* Hallmark · dismissed 23 · the HIATUS wordmark is the brand's gold Special Elite logo, and the gold quote marks are its small signal */
-/* Hallmark · dismissed 29 · the atmospheric genre licenses the nav pill's blur, the only glass on the page */
-/* Hallmark · dismissed 42 · the nav is a floating pill holding three section links and Get involved, the page's real destinations */
-/* Hallmark · answered F15 · the 96px gap is every two-column split; 24px and 40px are the board grid and seat rows inside them */
-/* Hallmark · dropped n · it was the noise filter inside the old film-grain overlay, which this calmer build leaves out */
-/* Hallmark · dropped seats.jpg, bw-seats.jpg · photo share held to a third under the feature stack; the seats live on in the theater frame */
-@import url("./tokens.css");
-@import url("./base.css");
+/* VOICE a nonprofit film studio's front door: hushed, theatrical, a house before curtain
+   IDEA the theater with the house lights down; one empty chair waits in a work light
+   PICTURE the empty chair full bleed; a drawn spotlight on a chair; empty seats waiting for an audience
+   COLOUR night navy ground, ivory ink, HIATUS gold #C49B47 as the only accent, light as haze
+   TYPE Special Elite for the wordmark, acts and title cards; Montserrat for everything else
+   LAYOUT full-bleed scenes between calm editorial bands; stacks on phones */
+:root{color-scheme:dark;--bg:#060a12;--bg2:#0a111e;--line:rgba(236,230,216,.12);--ink:#ece6d8;--soft:#cfc9bc;--mute:#9ea7b5;--gold:#C49B47;--gold2:#d8b56a;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Montserrat,system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit}
+h2{font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
+h3{font-weight:600;font-size:19px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 16px;max-width:64ch}
+.band{padding-block:clamp(72px,10vw,144px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.rule{display:block;width:min(200px,50%);height:auto;margin:0 0 28px}
+.mark{font-family:"Special Elite",Courier,monospace;font-weight:400}
+.lead{font-size:clamp(18px,1.6vw,21px);font-weight:300;color:var(--ink);line-height:1.6}
+.mute{color:var(--mute)}
+.act{display:block;font-family:"Special Elite",Courier,monospace;color:var(--gold);font-size:17px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:2px;font:500 15px/1 Montserrat,sans-serif;text-decoration:none;border:1px solid var(--gold);cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.btn.solid{background:var(--gold);color:#0b0f18}
+.btn.solid:hover{background:var(--gold2)}
+.btn.ghost{color:var(--ink);background:rgba(6,10,18,.2);border-color:rgba(236,230,216,.32)}
+.btn.ghost:hover{background:rgba(236,230,216,.08);border-color:rgba(236,230,216,.6)}
+.btn:focus-visible,.card:focus-visible,.x:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 
-body { line-height: 1.7; }
-body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 28% 30% at 85% 12%, var(--bloom), transparent 70%), radial-gradient(ellipse 26% 28% at 10% 88%, var(--bloom), transparent 70%); }
-main, footer { position: relative; z-index: var(--z-base); }
-.mark { font-family: var(--font-outlier); font-weight: 400; letter-spacing: 0; }
-.rule { display: block; width: min(200px, 50%); height: auto; margin: 0 0 var(--space-2xl); }
-.lead { font-size: var(--text-lead); color: var(--color-ink-2); }
-.muted { color: var(--color-muted); }
-section { padding-block: var(--section-gap); }
-h2 { margin-bottom: var(--space-lg); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius-card); border: 1px solid var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); font: 500 var(--text-md)/1 var(--font-body); text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
-.btn:hover { background: var(--color-accent-2); }
-.btn:active { transform: translateY(1px); }
-.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-.btn:disabled { background: var(--color-paper-3); border-color: var(--color-rule); color: var(--color-faint); cursor: not-allowed; }
-.text-link { color: var(--color-ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--color-rule-strong); text-underline-offset: 0.3em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
-.text-link:hover { text-decoration-color: var(--color-accent); }
-.text-link:active { color: var(--color-accent-2); }
+/* reveal: the one motion, house lights coming up on each scene */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.hero>img{animation:none!important}}
 
-/* nav: a floating pill */
-.nav { position: fixed; top: var(--space-md); left: 50%; transform: translateX(-50%); z-index: var(--z-sticky-nav); width: min(calc(100% - 2 * var(--space-md)), 760px); display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-pill); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.logo { font-size: var(--text-xl); color: var(--color-accent); text-decoration: none; letter-spacing: 0.24em; margin-right: -0.24em; }
-.links { display: flex; align-items: center; gap: var(--space-lg); font-size: var(--text-sm); font-weight: 500; }
-.links a:not(.btn) { color: var(--color-ink-2); text-decoration: none; padding: var(--space-xs) 0; transition: color var(--dur-short) var(--ease-out); }
-.links a:not(.btn):hover { color: var(--color-ink); }
-.links .btn { min-height: 40px; border-radius: var(--radius-pill); padding: 0 var(--space-md); font-size: var(--text-sm); }
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background-color .4s var(--ease),border-color .4s var(--ease);border-bottom:1px solid transparent}
+.nav.solid{background:rgba(6,10,18,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:rgba(196,155,71,.16)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:none}
+.logo{font-size:24px;letter-spacing:.3em;color:var(--gold);text-decoration:none;white-space:nowrap}
+.links{display:flex;align-items:center;gap:clamp(14px,2.6vw,36px);font-size:14px;font-weight:500}
+.links a{text-decoration:none;color:rgba(236,230,216,.72);padding:10px 0}
+.links a:hover{color:var(--ink)}
+.links .btn{min-height:40px;padding:0 18px;color:#0b0f18}
 
-/* hero: Poster */
-.hero { position: relative; color: var(--color-ink); min-height: 100dvh; display: grid; align-items: end; padding: 0; overflow: hidden; background: var(--color-night); }
-.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 58%; }
-.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--scrim-strong) 0%, var(--scrim-mid) 34%, var(--scrim-clear) 62%), linear-gradient(180deg, var(--scrim-clear) 60%, var(--color-paper) 100%); }
-.hero .container { position: relative; z-index: var(--z-raised); padding-block: var(--space-4xl) var(--space-3xl); }
-.hero h1 { font-family: var(--font-outlier); font-weight: 400; font-size: clamp(4rem, 10vw, 8rem); letter-spacing: 0.2em; margin-right: -0.2em; line-height: 1; color: var(--color-accent); max-width: none; }
-.hero .tag { font-size: var(--text-2xl); font-weight: 500; margin: var(--space-md) 0 var(--space-sm); }
-.hero .lead { max-width: 40ch; margin-bottom: var(--space-xl); }
-.cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
-.sponsor { margin-top: var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:#02040a}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 58%;transform:scale(1.04);animation:push 14s var(--ease) both}
+@keyframes push{from{transform:scale(1.12)}to{transform:scale(1.04)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 34% 60% at 62% 18%,rgba(216,181,106,.13),transparent 70%),radial-gradient(ellipse 70% 55% at 50% 62%,rgba(2,4,10,.62),rgba(2,4,10,.15) 75%),linear-gradient(180deg,rgba(2,4,10,.7) 0%,rgba(2,4,10,0) 22%,rgba(2,4,10,0) 70%,rgba(6,10,18,1) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;max-width:none;padding:clamp(100px,12vw,140px) max(4vw,12px) clamp(48px,6vw,88px)}
+.hero .copy{max-width:none;text-align:center}
+.wm{--w:min(90vw,1400px);position:relative;display:block;width:var(--w);margin:0 auto 28px;padding-top:calc(var(--w)*.022);text-align:left}
+.wm img{position:absolute;left:-.5%;top:0;width:101%;height:auto}
+.wm .word{font-size:calc(var(--w)/4.47);letter-spacing:.2em;margin:0 -.2em 0 0;line-height:.9;white-space:nowrap}
+.hero .lead{margin-inline:auto;max-width:60ch}
+.hero .cta{justify-content:center}
+.word{color:var(--gold);text-shadow:0 2px 24px rgba(2,4,10,.6)}
+.tag{font-size:clamp(22px,2.6vw,34px);font-weight:400;margin:0 0 16px}
+.hero .lead{margin-bottom:36px;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.credit{text-align:left;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:clamp(48px,7vw,88px);padding-top:20px;border-top:1px solid rgba(236,230,216,.14);font-size:13px;color:var(--mute)}
 
-/* about */
-.about .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
-.acro { list-style: none; margin: 0; padding: 0; font-size: var(--text-3xl); line-height: 1.3; }
-.acro b { font-family: var(--font-outlier); font-weight: 400; color: var(--color-accent); font-size: 1.25em; }
-.about p + p { margin-top: var(--space-md); }
+/* title card */
+.card-t{position:relative;overflow:hidden;padding:clamp(160px,20vw,280px) max(5vw,16px) clamp(96px,12vw,180px);text-align:center;background:radial-gradient(ellipse 50% 70% at 50% 0%,rgba(196,155,71,.1),transparent 70%),var(--bg)}
+.card-t>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 20%;opacity:.55}
+.card-t::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(6,10,18,.1) 30%,rgba(6,10,18,.35) 70%,var(--bg) 100%)}
+.card-t p{position:relative;margin:0 auto;max-width:none;font-family:"Special Elite",Courier,monospace;font-size:clamp(30px,5vw,64px);line-height:1.15;color:var(--ink);text-wrap:balance}
+.card-t p span{color:var(--gold)}
 
-/* why plays */
-.plays { background: var(--color-paper-2); }
-.plays .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: center; }
-.plays figure { margin: 0; aspect-ratio: 4 / 5; border-radius: var(--radius-card); }
-.plays figure img { object-position: 60% 50%; }
-.reasons { list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
-.reasons li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-lg); padding: var(--space-lg) 0; border-top: 1px solid var(--color-rule); }
-.reasons h3 { font-size: var(--text-lg); font-weight: 600; }
-.reasons p { color: var(--color-muted); }
+/* mission */
+.mission .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,112px);align-items:center}
+.acro{list-style:none;margin:0;padding:0;font-size:clamp(26px,3.2vw,42px);font-weight:300;line-height:1.3}
+.acro b{font-family:"Special Elite",Courier,monospace;font-weight:400;color:var(--gold);font-size:1.3em;margin-right:2px}
 
-/* how it works: the feature stack */
-.sticky-stack { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); }
-.pane-sticky { position: sticky; top: calc(96px + var(--space-xl)); align-self: start; z-index: var(--z-sticky); }
-.flow { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; gap: var(--space-xs); font-weight: 500; }
-.flow li { display: flex; gap: var(--space-sm); color: var(--color-ink-2); }
-.flow li::before { content: "\2192"; color: var(--color-accent); }
-.flow li:first-child::before { content: ""; width: 1em; }
-.pane-scroll { display: grid; gap: var(--space-2xl); }
-.act { margin: 0; }
-.act .frame { aspect-ratio: 16 / 10; min-height: 360px; border-radius: var(--radius-card); }
-.act figcaption { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--space-lg); padding-top: var(--space-lg); }
-.act-name { font-family: var(--font-outlier); color: var(--color-accent); font-size: var(--text-lg); }
-.act h3 { font-size: var(--text-xl); font-weight: 500; margin-bottom: var(--space-xs); }
-.act p { color: var(--color-muted); }
-.callsheet { aspect-ratio: auto !important; display: grid; align-content: center; padding: var(--space-xl); background: var(--color-paper-2); border: 1px solid var(--color-rule); }
-.callsheet table { width: 100%; border-collapse: collapse; font-size: var(--text-md); }
-.callsheet th { text-align: left; font-weight: 500; color: var(--color-muted); font-size: var(--text-sm); padding: 0 0 var(--space-sm); border-bottom: 1px solid var(--color-rule-strong); }
-.callsheet td { padding: var(--space-sm) 0; border-bottom: 1px solid var(--color-rule); }
-.callsheet td:first-child { font-weight: 500; }
-.callsheet td + td { color: var(--color-ink-2); }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 40rem) {
-    .pane-scroll .act { animation: fig-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-    @keyframes fig-in { from { opacity: 0.3; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  }
-}
+/* stage (why plays) */
+.plays{background:var(--bg2)}
+.plays .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,7vw,112px);align-items:center}
+.stage{position:relative;aspect-ratio:4/5;background:#03060d;overflow:hidden;border-radius:2px}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+.points{display:grid;gap:28px;margin:40px 0 0;padding:0;list-style:none}
+.points li{border-top:1px solid var(--line);padding-top:20px}
+.points p{margin:0;color:var(--mute)}
+
+/* how */
+.how{position:relative;overflow:hidden;background:radial-gradient(ellipse 40% 80% at 85% -10%,rgba(160,180,220,.1),transparent 70%),var(--bg)}
+.how>img{position:absolute;left:0;right:0;top:0;width:100%;height:min(78%,640px);object-fit:cover;object-position:center 60%;opacity:.3;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 25%,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 25%,#000 45%,transparent 100%)}
+.how .wrap{position:relative}
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.steps li{padding:28px clamp(16px,2.4vw,32px) 8px;border-left:1px solid var(--line)}
+.steps li:first-child{border-left-color:var(--gold)}
+.steps p{color:var(--mute);margin:0}
+.flow{max-width:none;margin:72px 0 0;padding:24px 0;border-block:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;font-weight:500;font-size:clamp(14px,1.25vw,16px)}
+.flow span+span::before{content:"\2192";margin-right:14px;color:var(--gold);font-weight:400}
 
 /* impact */
-.impact { background: var(--color-paper-2); }
-.impacts { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr); gap: var(--space-3xl); }
-.impacts li { border-top: 1px solid var(--color-accent); padding-top: var(--space-lg); }
-.impacts h3 { font-size: var(--text-2xl); font-weight: 500; margin-bottom: var(--space-sm); }
-.impacts p { color: var(--color-ink-2); }
-.futures { margin-top: var(--space-3xl); font-family: var(--font-outlier); font-size: var(--text-display-s); line-height: 1.15; text-wrap: balance; }
-.futures span { color: var(--color-accent); }
+.impact{position:relative;background:#02040a;overflow:hidden}
+.impact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;opacity:.26}
+.impact::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(2,4,10,.4) 30%,rgba(2,4,10,.4) 70%,var(--bg) 100%)}
+.impact .wrap{position:relative}
+.impact h2{text-align:center}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px}
+.three>div{padding:8px clamp(16px,3vw,44px);text-align:center}
+.three>div+div{border-left:1px solid var(--line)}
+.three svg{width:44px;height:44px;margin:0 auto 20px;display:block}
+.three h3{font-size:22px;font-weight:500}
+.three p{margin:0 auto;color:var(--soft)}
 
 /* team */
-.founders { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3xl); margin-top: var(--space-xl); }
-.founder figure { margin: 0 0 var(--space-lg); max-width: 400px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-paper-3); border-radius: var(--radius-card); }
-.founder figure img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; filter: grayscale(1) contrast(1.08); }
-.founder h3 { font-size: var(--text-2xl); font-weight: 500; }
-.role { color: var(--color-accent); font-weight: 500; margin: var(--space-2xs) 0 var(--space-md); }
-.founder p:not(.role) { color: var(--color-ink-2); font-size: var(--text-md); }
-.founder p + p:not(.role) { margin-top: var(--space-md); }
-.board-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-4xl); padding-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
-.board-h h3 { font-size: var(--text-section); font-weight: 400; max-width: none; }
-.board-h small { font-size: var(--text-sm); color: var(--color-muted); }
-.board { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: var(--space-xl) var(--space-lg); }
-.card { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-card); }
-.card:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
-.shot { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); margin-bottom: var(--space-sm); filter: brightness(0.86); transition: filter var(--dur-long) var(--ease-out); }
-.card:hover .shot { filter: brightness(1.04); }
-.card:active .shot { filter: brightness(0.95); }
-.card .cn { transition: color var(--dur-short) var(--ease-out); }
-.card:hover .cn { color: var(--color-accent-2); }
-.ph { display: grid; place-items: center; background: var(--color-paper-3); }
-.ph span { font-size: var(--text-2xl); color: var(--color-faint); }
-.cn { display: block; font-weight: 600; line-height: 1.3; }
-.cr { display: block; font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); margin-top: var(--space-2xs); }
+.founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:48px}
+.founder figure{max-width:420px;margin:0 0 28px;position:relative;overflow:hidden;aspect-ratio:4/5;background:#0b1220}
+.founder figure img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:grayscale(1) contrast(1.08) brightness(.92);transition:filter .6s var(--ease),transform 1.2s var(--ease)}
+.founder:hover figure img{filter:grayscale(.2) contrast(1.05);transform:scale(1.02)}
+.founder figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(6,10,18,.7))}
+.role{color:var(--gold);font-weight:500;margin:0 0 20px}
+.founder h3{font-size:clamp(26px,2.8vw,34px);font-weight:400;margin:0 0 4px}
+.founder p{color:var(--soft);font-size:15px}
+.board-wrap{margin-top:clamp(72px,9vw,120px);border-block:1px solid var(--line)}
+.board-wrap summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:28px 0;cursor:pointer}
+.board-wrap summary::-webkit-details-marker{display:none}
+.board-wrap summary:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
+.bw-t{font-size:clamp(28px,3vw,40px);font-weight:400}
+.bw-m{color:var(--mute);font-size:15px;flex:1}
+.bw-i{width:44px;height:44px;border:1px solid rgba(236,230,216,.28);border-radius:50%;position:relative;transition:border-color .2s var(--ease),transform .3s var(--ease)}
+.bw-i::before,.bw-i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:var(--gold);transform:translate(-50%,-50%)}
+.bw-i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease)}
+.board-wrap summary:hover .bw-i{border-color:var(--gold)}
+.board-wrap[open] .bw-i::after{transform:translate(-50%,-50%) rotate(0deg)}
+.bw-hint{font-size:13px;color:var(--mute);margin:0 0 8px}
+.board-wrap .board{margin:16px 0 40px}
+.board-h-old{margin-top:clamp(72px,9vw,120px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;border-top:1px solid var(--line);padding-top:40px}
+.board-h h3{font-size:clamp(28px,3vw,40px);font-weight:400;margin:0}
+.board-h small{font-size:13px;color:var(--mute)}
+.board{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:36px 20px}
+.card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.shot{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;margin-bottom:14px;filter:brightness(.85) contrast(1.05);transition:filter .4s var(--ease)}
+.card:hover .shot{filter:brightness(1.05) contrast(1.05)}
+.card .cn{transition:color .3s var(--ease)}
+.card:hover .cn{color:var(--gold2)}
+.ph{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#16213a,#0b1220)}
+.ph span{font-size:32px;font-weight:400;color:#7d879a;letter-spacing:.06em}
+.cn{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.cr{display:block;font-size:13px;line-height:1.5;color:var(--mute);margin-top:4px}
 
 /* quotes */
-.words { background: var(--color-paper-2); }
-.quotes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3xl); margin-top: var(--space-xl); }
-.q { margin: 0; display: flex; flex-direction: column; gap: var(--space-lg); }
-.q blockquote { margin: 0; font-size: var(--text-lg); line-height: 1.7; }
-.q blockquote::before { content: "\201C"; display: block; font-family: var(--font-outlier); font-size: 4rem; line-height: 0.6; color: var(--color-accent); margin-bottom: var(--space-sm); }
-.q figcaption { display: flex; align-items: center; gap: var(--space-md); margin-top: auto; padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
-.qs { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; filter: grayscale(1); }
-.qs.ph span { font-size: var(--text-sm); }
-.q figcaption b { display: block; font-weight: 600; }
-.q figcaption span { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.45; }
-dialog { width: min(900px, calc(100% - 2 * var(--space-md))); max-height: calc(100dvh - var(--space-2xl)); padding: 0; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink); }
-dialog::backdrop { background: var(--scrim-strong); }
-.bio-in { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: var(--space-xl); padding: var(--space-xl); }
-.bshot { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); }
-.bio-in h3 { font-size: var(--text-2xl); font-weight: 500; }
-.bio-in p { color: var(--color-ink-2); font-size: var(--text-md); margin-top: var(--space-md); }
-.bio-in .role { margin-top: var(--space-2xs); color: var(--color-accent); }
-.bq { margin: var(--space-lg) 0 0; padding-left: var(--space-md); border-left: 1px solid var(--color-accent); line-height: 1.7; }
-.x { position: absolute; top: var(--space-sm); right: var(--space-sm); min-height: 40px; padding: 0 var(--space-md); background: none; color: var(--color-muted); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); font: 500 var(--text-sm) var(--font-body); cursor: pointer; }
-.x:hover { color: var(--color-ink); }
-.x:active { transform: translateY(1px); }
+.words{position:relative;background:var(--bg2);overflow:hidden}
+.words>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.07}
+.words .wrap{position:relative}
+.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 72px;margin-top:48px}
+.q{margin:0;display:flex;flex-direction:column;gap:24px}
+.q blockquote{margin:0;font-size:clamp(17px,1.4vw,19px);font-weight:300;line-height:1.7;color:var(--ink)}
+.q blockquote::before{content:"\201C";display:block;font-family:"Special Elite",Courier,monospace;font-size:64px;line-height:.6;color:var(--gold);margin-bottom:14px}
+.q figcaption{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
+.qs{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;filter:grayscale(1)}
+.qs.ph span{font-size:15px}
+.q figcaption b{display:block;font-weight:600}
+.q figcaption span{font-size:13px;color:var(--mute);line-height:1.45}
+dialog{width:min(900px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:0;border:1px solid rgba(236,230,216,.14);border-radius:4px;background:var(--bg2);color:var(--ink)}
+dialog::backdrop{background:rgba(2,4,10,.86);backdrop-filter:blur(4px)}
+.bio-in{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:36px;padding:44px}
+.bshot{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.bio-in h3{font-size:30px;font-weight:400;margin:0 0 4px}
+.bio-in p{color:var(--soft);font-size:15px}
+.bq{margin:24px 0 0;padding-left:16px;border-left:1px solid var(--gold);color:var(--ink);font-size:15px;line-height:1.7}
+.x{position:absolute;top:12px;right:12px;min-height:40px;padding:0 16px;background:none;color:var(--mute);border:1px solid rgba(236,230,216,.2);border-radius:2px;font:500 14px Montserrat,sans-serif;cursor:pointer}
+.x:hover{color:var(--ink)}
 
-/* get involved: four seats */
-.involved h2 { font-size: var(--text-display); max-width: 14ch; }
-.seats { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; border-top: 1px solid var(--color-rule-strong); }
-.seats li { display: grid; grid-template-columns: 80px minmax(0, 4fr) minmax(0, 6fr); gap: var(--space-lg); align-items: baseline; padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule); }
-.seat-no { font-family: var(--font-outlier); color: var(--color-accent); font-size: var(--text-2xl); }
-.seats h3 { font-size: var(--text-xl); font-weight: 500; }
-.seats p { color: var(--color-muted); }
-.partners { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xl) var(--space-3xl); margin-top: var(--space-3xl); }
-.partners figure { margin: 0; display: flex; align-items: center; gap: var(--space-md); }
-.partners figcaption { font-size: var(--text-sm); color: var(--color-muted); line-height: 1.4; }
-.partners figcaption b { display: block; color: var(--color-ink); font-weight: 600; }
-.fi, .sa { height: 80px; width: auto; }
-.contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); margin-top: var(--space-4xl); padding-top: var(--space-2xl); border-top: 1px solid var(--color-rule); }
-.contact h2 { font-size: var(--text-section); }
-.contact p + p { margin-top: var(--space-md); }
-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md); }
-label { display: grid; gap: var(--space-xs); font-size: var(--text-sm); font-weight: 500; }
-label.full { grid-column: 1 / -1; }
-input, select, textarea { font: var(--text-md) var(--font-body); color: var(--color-ink); background: var(--color-wash); border: 1px solid var(--color-muted); border-radius: var(--radius-card); padding: var(--space-sm) var(--space-md); min-height: 48px; width: 100%; transition: border-color var(--dur-short) var(--ease-out); }
-input:hover, select:hover, textarea:hover { border-color: var(--color-ink-2); }
-input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
-input:disabled, select:disabled, textarea:disabled { background: var(--color-paper-3); color: var(--color-faint); border-color: var(--color-rule); cursor: not-allowed; }
-input[aria-invalid="true"] { border-color: var(--color-error); }
-textarea { min-height: 128px; resize: vertical; }
-select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--color-accent) 50%), linear-gradient(135deg, var(--color-accent) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
-select option { background: var(--color-paper-2); }
-form .btn { justify-self: start; }
-.sent { grid-column: 1 / -1; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
-.mail { font-weight: 500; color: var(--color-accent); overflow-wrap: anywhere; }
+/* involved */
+.seat{position:relative;min-height:clamp(420px,62vw,760px);display:grid;align-items:end;overflow:hidden;background:#02040a}
+.seat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:saturate(.9) brightness(.8)}
+.seat::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(216,181,106,.12),transparent 70%),linear-gradient(180deg,var(--bg) 0%,rgba(6,10,18,0) 25%,rgba(6,10,18,.2) 55%,var(--bg) 100%)}
+.seat .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(32px,5vw,64px);text-align:center}
+.seat .rule{margin-inline:auto}
+.seat h2{margin:0;font-size:clamp(40px,6vw,80px)}
+.seat .lead{margin:20px auto 0;color:var(--soft)}
+.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px;border-top:1px solid var(--line)}
+.ways div{padding:32px clamp(16px,2.4vw,32px) 8px 0}
+.ways div+div{padding-left:clamp(16px,2.4vw,32px);border-left:1px solid var(--line)}
+.ways p{color:var(--mute);margin:0;font-size:15px}
+.partners{display:flex;flex-wrap:wrap;align-items:center;gap:24px clamp(32px,6vw,88px);margin-top:80px;padding:36px 0;border-block:1px solid var(--line)}
+.partners figure{margin:0;display:flex;align-items:center;gap:20px}
+.partners figcaption{font-size:14px;color:var(--mute);line-height:1.4}
+.partners figcaption b{display:block;color:var(--ink);font-weight:600}
+.fi,.sa{height:84px;width:auto}
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,112px);margin-top:80px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label.full{grid-column:1/-1}
+input,select,textarea{font:16px Montserrat,sans-serif;color:var(--ink);background:rgba(236,230,216,.03);border:1px solid rgba(236,230,216,.16);border-radius:2px;padding:12px 14px;min-height:50px;width:100%;transition:border-color .2s var(--ease)}
+input:hover,select:hover,textarea:hover{border-color:rgba(236,230,216,.3)}
+textarea{min-height:130px;resize:vertical}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+select option{background:var(--bg2)}
+form .btn{justify-self:start}
+.sent{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:2px;border:1px solid var(--line);background:var(--bg2);display:none}
+.mail{font-weight:500;color:var(--gold);overflow-wrap:anywhere}
 
-/* footer: statement */
-footer { background: var(--color-night); color: var(--color-ink); border-top: 1px solid var(--color-rule); padding-block: var(--section-gap-s) var(--space-2xl); }
-.closing { font-family: var(--font-outlier); font-size: var(--text-display-s); line-height: 1.15; max-width: 22ch; text-wrap: balance; }
-.closing cite { display: block; margin-top: var(--space-md); font: 400 var(--text-md) var(--font-body); color: var(--color-muted); font-style: normal; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-lg); margin-top: var(--space-3xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
-.foot .logo { font-size: var(--text-2xl); }
-.foot p + p { margin-top: var(--space-xs); }
+/* footer */
+footer{position:relative;background:#02040a;border-top:1px solid rgba(196,155,71,.22)}
+.sheet{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+.sheet .fi{height:clamp(96px,11vw,150px);width:auto}
+.sheet .sa{height:clamp(96px,11vw,150px);width:auto}
+.sheet-t{text-align:center}
+.sheet-t p{margin:0 auto 18px;max-width:none;font-size:clamp(16px,1.7vw,22px);line-height:1.45;color:var(--ink)}
+.sheet-t b{font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.sheet-t span{color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px 40px;padding-top:28px;border-top:1px solid var(--line)}
+.foot p{margin:0;font-size:14px;color:var(--mute)}
+footer .logo{font-size:28px}
+.quote{font-family:"Special Elite",Courier,monospace;font-size:16px;color:var(--soft)}
+.quote span{font-family:Montserrat,sans-serif;font-size:13px;color:var(--mute);margin-left:10px}
+.proto{font-size:12px;color:#6f7889;margin-top:28px;grid-column:1/-1}
 
-@media (max-width: 60rem) {
-  .about .container, .plays .container, .sticky-stack, .contact, .founders, .quotes { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
-  .pane-sticky { position: static; }
-  .plays figure { aspect-ratio: 16 / 11; }
-  .impacts { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+@media(max-width:960px){
+.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+.steps li:nth-child(3){border-left-color:var(--line)}
+.ways{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ways div:nth-child(3){padding-left:0;border-left:0}
+.mission .wrap,.plays .wrap,.contact{grid-template-columns:minmax(0,1fr)}
+.stage{aspect-ratio:16/11}
+.quotes{gap:48px 32px}
 }
-@media (max-width: 44rem) {
-  .links a:not(.btn) { display: none; }
-  .nav { padding-left: var(--space-md); }
-  .hero > img { object-position: 66% 55%; }
-  .hero::after { background: linear-gradient(180deg, var(--scrim-mid) 0%, var(--scrim-clear) 22%, var(--scrim-mid) 48%, var(--scrim-strong) 74%, var(--color-paper) 100%); }
-  .reasons li, .act figcaption { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
-  .act .frame { min-height: 0; }
-  .seats li { grid-template-columns: 48px minmax(0, 1fr); }
-  .seats li p { grid-column: 2; }
-  form { grid-template-columns: minmax(0, 1fr); }
-  .board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-sm); }
-  .bio-in { grid-template-columns: minmax(0, 1fr); padding: var(--space-2xl) var(--space-md) var(--space-lg); gap: var(--space-md); }
-  .bshot { max-width: 200px; }
-  .fi, .sa { height: 64px; }
-  .callsheet { padding: var(--space-md); }
+@media(max-width:720px){
+.links a:not(.btn){display:none}
+.hero{align-items:end}
+.hero>img{object-position:66% 55%}
+.hero::before{background:linear-gradient(180deg,rgba(2,4,10,.6) 0%,rgba(2,4,10,0) 20%,rgba(2,4,10,.3) 45%,rgba(2,4,10,.96) 72%,var(--bg) 100%)}
+.three{grid-template-columns:minmax(0,1fr);gap:40px}
+.three>div+div{border-left:0;border-top:1px solid var(--line);padding-top:40px}
+.founders{grid-template-columns:minmax(0,1fr);gap:56px}
+.founder figure{max-width:380px}
+.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sheet-t{grid-column:1/-1;grid-row:1}.sheet .fi{justify-self:start}.sheet .sa{justify-self:end}
+.foot{flex-direction:column}
+}
+@media(max-width:600px){
+.steps,.ways{grid-template-columns:minmax(0,1fr)}
+.steps li,.steps li:first-child{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}
+.steps li:first-child{border-top-color:var(--gold)}
+.ways div,.ways div+div{padding:24px 0 0;border-left:0}
+.ways div+div{border-top:1px solid var(--line);margin-top:24px}
+form{grid-template-columns:minmax(0,1fr)}
+.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+.quotes{grid-template-columns:minmax(0,1fr);gap:48px}
+.bio-in{grid-template-columns:minmax(0,1fr);padding:56px 20px 24px;gap:20px}
+.bshot{max-width:200px}
+.fi,.sa{height:64px}
+.logo{font-size:21px}
+.credit{display:none}
 }
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
 <header class="nav" id="nav">
-  <a class="logo mark" href="#top" aria-label="HIATUS home">HIATUS</a>
-  <nav class="links" aria-label="Main">
-    <a href="#about">About</a>
-    <a href="#how">How it works</a>
-    <a href="#team">Team</a>
-    <a class="btn" href="#involved">Get involved</a>
-  </nav>
+  <div class="wrap">
+    <a class="logo mark" href="#top" aria-label="HIATUS home">HIATUS</a>
+    <nav class="links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#how">How it works</a>
+      <a href="#team">Team</a>
+      <a class="btn solid" href="#involved">Get involved</a>
+    </nav>
+  </div>
 </header>
 
 <main id="top">
 <section class="hero" aria-label="Introduction">
   <img src="chair.jpg" alt="An empty wooden chair on a dark stage">
-  <div class="container">
-    <img class="rule" src="rule.png" alt="">
-    <h1>HIATUS</h1>
-    <p class="tag">We’ve got stories to tell</p>
-    <p class="lead">A nonprofit production company bringing powerful stories from stage to screen.</p>
-    <div class="cta">
-      <a class="btn" href="#involved">Get involved</a>
-      <a class="text-link" href="#about">Learn more</a>
+  <div class="wrap">
+    <div class="copy">
+      <div class="wm"><img src="rule.png" alt=""><h1 class="word mark">HIATUS</h1></div>
+      <p class="tag">We've got stories to tell</p>
+      <p class="lead">A nonprofit production company bringing powerful stories from stage to screen, creating meaningful opportunities for working artists while inspiring the next generation.</p>
+      <div class="cta">
+        <a class="btn solid" href="#involved">Get involved</a>
+        <a class="btn ghost" href="#about">Learn more</a>
+      </div>
     </div>
-    <p class="sponsor">Fiscal sponsorship provided by Film Independent</p>
+    <div class="credit"><span>Stage plays, adapted for film, made with mentorship</span><span>Fiscal sponsorship provided by Film Independent</span></div>
   </div>
 </section>
 
-<section class="about" id="about">
-  <div class="container">
-    <ul class="acro" aria-label="HIATUS stands for Helping Inspire Artists Through United Support">
-      <li><b>H</b>elping</li><li><b>I</b>nspire</li><li><b>A</b>rtists</li><li><b>T</b>hrough</li><li><b>U</b>nited</li><li><b>S</b>upport</li>
+<section class="band mission" id="about">
+  <div class="wrap">
+    <ul class="acro rv" aria-label="HIATUS stands for Helping Inspire Artists Through United Support">
+      <li><b>H</b>elping</li>
+      <li><b>I</b>nspire</li>
+      <li><b>A</b>rtists</li>
+      <li><b>T</b>hrough</li>
+      <li><b>U</b>nited</li>
+      <li><b>S</b>upport</li>
     </ul>
-    <div>
+    <div class="rv">
       <img class="rule" src="rule.png" alt="">
       <h2>Great plays deserve a life beyond the theater</h2>
       <p class="lead">HIATUS adapts powerful stage plays into films, shot on cinematic sets and real locations. Each production pairs experienced film and television professionals with protégés for hands-on mentorship.</p>
-      <p class="muted">We preserve playwrights’ voices, bring their stories to new audiences, and inspire the next generation of storytellers.</p>
+      <p class="mute">We preserve playwrights' voices, bring their stories to new audiences, and inspire the next generation of storytellers.</p>
     </div>
   </div>
 </section>
 
-<section class="plays" aria-labelledby="plays-h">
-  <div class="container">
-    <figure data-slot="plays" data-alt="A single wooden chair in a pool of stage light"><img src="chair-spot.jpg" alt="A single wooden chair in a pool of stage light" loading="lazy"></figure>
-    <div>
-      <h2 id="plays-h">Why plays? We knew you’d ask.</h2>
+<section class="card-t" aria-label="Our promise">
+  <img src="spotlight.jpg" alt="" loading="lazy">
+  <p class="rv">We don't just make films.<br><span>We make futures.</span></p>
+</section>
+
+<section class="band plays" aria-labelledby="plays-h">
+  <div class="wrap">
+    <div class="stage rv"><img src="chair-spot.jpg" alt="A single wooden chair in a pool of stage light" loading="lazy"></div>
+    <div class="rv">
+      <img class="rule" src="rule.png" alt="">
+      <h2 id="plays-h">Why plays? We knew you'd ask.</h2>
       <p class="lead">Plays are finished, tested stories: rich in character, built on dialogue, and written for small stages. That makes them ideal for high-quality films without big-budget overhead.</p>
-      <p class="muted" style="margin-top:var(--space-md)">Thousands of them are never seen outside a theater. We give them a second life on screen.</p>
-      <ul class="reasons">
+      <p class="mute">Thousands of them are never seen outside a theater. We give them a second life on screen.</p>
+      <ul class="points">
         <li><h3>Fully realized scripts</h3><p>Developed and proven in performance before we ever roll camera.</p></li>
         <li><h3>Contained settings</h3><p>Written for black boxes and minimal stages, so they translate beautifully when resources are tight.</p></li>
         <li><h3>A lasting catalog</h3><p>Human-centered stories, preserved on film for audiences who would never have seen them.</p></li>
@@ -280,154 +332,150 @@ footer { background: var(--color-night); color: var(--color-ink); border-top: 1p
   </div>
 </section>
 
-<section class="how" id="how" aria-labelledby="how-h">
-  <div class="container sticky-stack">
-    <div class="pane-sticky">
+<section class="band how" id="how" aria-labelledby="how-h">
+  <img src="stage.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="rv">
       <img class="rule" src="rule.png" alt="">
       <h2 id="how-h">Every production is a film, a classroom and a career catalyst</h2>
-      <ol class="flow" aria-label="The HIATUS cycle">
-        <li>Play</li><li>Screen adaptation</li><li>Film production</li><li>Mentorship</li><li>Audience</li><li>Repeat</li>
-      </ol>
     </div>
-    <div class="pane-scroll">
-      <figure class="act">
-        <div class="frame" data-slot="act-one" data-alt="A stage set with chairs and tables under blue light"><img src="stage.jpg" alt="A stage set with chairs and tables under blue light" loading="lazy"></div>
-        <figcaption><span class="act-name">Act one</span><div><h3>Choose the play</h3><p>A stage play is selected and adapted into a screenplay.</p></div></figcaption>
-      </figure>
-      <figure class="act">
-        <div class="frame callsheet">
-          <table>
-            <thead><tr><th scope="col">Department</th><th scope="col">On set</th></tr></thead>
-            <tbody>
-              <tr><td>Camera</td><td>Mentor and protégé</td></tr>
-              <tr><td>Lighting</td><td>Mentor and protégé</td></tr>
-              <tr><td>Sound</td><td>Mentor and protégé</td></tr>
-              <tr><td>Design</td><td>Mentor and protégé</td></tr>
-              <tr><td>Wardrobe</td><td>Mentor and protégé</td></tr>
-              <tr><td>Editing</td><td>Mentor and protégé</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <figcaption><span class="act-name">Act two</span><div><h3>Pair the crew</h3><p>Working professionals lead each department, each with one protégé matched to their interest: camera, lighting, sound, design, wardrobe or editing.</p></div></figcaption>
-      </figure>
-      <figure class="act">
-        <div class="frame" data-slot="act-three" data-alt="A single spotlight cutting through haze"><img src="spotlight.jpg" alt="A single spotlight cutting through haze" loading="lazy" style="object-position:30% 30%"></div>
-        <figcaption><span class="act-name">Act three</span><div><h3>Make the film</h3><p>Protégés shadow their mentors through pre-production, the shoot and post, with daily check-ins and debriefs.</p></div></figcaption>
-      </figure>
-      <figure class="act">
-        <div class="frame" data-slot="curtain-call" data-alt="An empty theater, its seats facing a lit curtain"><img src="theater.jpg" alt="An empty theater, its seats facing a lit curtain" loading="lazy"></div>
-        <figcaption><span class="act-name">Curtain call</span><div><h3>Share it live</h3><p>Each film premieres at a public screening, followed by a Q&amp;A with the mentors and protégés.</p></div></figcaption>
-      </figure>
+    <ol class="steps rv">
+      <li><span class="act">Act one</span><h3>Choose the play</h3><p>A stage play is selected and adapted into a screenplay.</p></li>
+      <li><span class="act">Act two</span><h3>Pair the crew</h3><p>Working professionals lead each department, each with one protégé matched to their interest: camera, lighting, sound, design, wardrobe or editing.</p></li>
+      <li><span class="act">Act three</span><h3>Make the film</h3><p>Protégés shadow their mentors through pre-production, the shoot and post, with daily check-ins and debriefs.</p></li>
+      <li><span class="act">Curtain call</span><h3>Share it live</h3><p>Each film premieres at a public screening, followed by a Q&amp;A with the mentors and protégés.</p></li>
+    </ol>
+    <p class="flow rv" aria-label="Play, screen adaptation, film production, mentorship, audience, repeat"><span>Play</span><span>Screen adaptation</span><span>Film production</span><span>Mentorship</span><span>Audience</span><span>Repeat</span></p>
+  </div>
+</section>
+
+<section class="band impact" aria-labelledby="impact-h">
+  <img src="seats.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <h2 id="impact-h" class="rv">One production. Three impacts.</h2>
+    <div class="three rv">
+      <div>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#C49B47" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M24 12c-5-3-12-4-19-3v28c7-1 14 0 19 3 5-3 12-4 19-3V9c-7-1-14 0-19 3z"/><path d="M24 12v28M10 16c3-.3 6 0 9 1M10 22c3-.3 6 0 9 1M10 28c3-.3 6 0 9 1M29 17c3-1 6-1.3 9-1M29 23c3-1 6-1.3 9-1M29 29c3-1 6-1.3 9-1"/></svg>
+        <h3>Stories</h3>
+        <p>We develop and produce bold, human stories that move audiences across stage and screen.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#C49B47" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 10c6 3 14 3 20 0v12c0 7-4 12-10 12S5 29 5 22z"/><path d="M10 18h3M17 18h3M11 26c2 2 6 2 8 0"/><path d="M25 16c6 3 13 3 18 0v12c0 7-4 12-9 12-4 0-7-2-9-5"/><path d="M30 24h3M37 24h3M31 33c2-2 6-2 8 0"/></svg>
+        <h3>Working artists</h3>
+        <p>We create paid opportunities for professionals in a creative incubator that honors craft and sustains the art of storytelling.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 48 48" fill="none" stroke="#C49B47" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 42V22"/><path d="M24 26c-2-8-9-12-17-11 0 8 8 13 17 11z"/><path d="M24 22c1-8 8-13 17-12 0 9-8 14-17 12z"/><path d="M14 42h20"/></svg>
+        <h3>Next generation</h3>
+        <p>We mentor, educate and empower emerging voices to shape the stories of tomorrow.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="impact" aria-labelledby="impact-h">
-  <div class="container">
-    <h2 id="impact-h">One production. Three impacts.</h2>
-    <ul class="impacts">
-      <li><h3>Stories</h3><p>We develop and produce bold, human stories that move audiences across stage and screen.</p></li>
-      <li><h3>Working artists</h3><p>We create paid opportunities for professionals in a creative incubator that honors craft and sustains the art of storytelling.</p></li>
-      <li><h3>Next generation</h3><p>We mentor, educate and empower emerging voices to shape the stories of tomorrow.</p></li>
-    </ul>
-    <p class="futures">We don’t just make films. <span>We make futures.</span></p>
-  </div>
-</section>
-
-<section id="team" aria-labelledby="team-h">
-  <div class="container">
-    <img class="rule" src="rule.png" alt="">
-    <h2 id="team-h">The people behind HIATUS</h2>
+<section class="band" id="team" aria-labelledby="team-h">
+  <div class="wrap">
+    <div class="rv">
+      <img class="rule" src="rule.png" alt="">
+      <h2 id="team-h">The people behind HIATUS</h2>
+    </div>
     <div class="founders">
-<article class="founder">
+<article class="founder rv">
       <figure><img src="jes-macallan.jpg" alt="Jes Macallan"></figure>
       <div>
         <h3>Jes Macallan</h3>
         <p class="role">Co-founder and Executive Director</p>
-        <p>Jes Macallan is a seasoned director and actor with a passion for character-driven storytelling. With over 130 episodes as a lead in major television series, including <i>DC’s Legends of Tomorrow</i> (CW/Netflix, 7 seasons) and <i>Mistresses</i> (ABC/Hulu, 4 seasons), she brings a deep understanding of performance and narrative to her work behind the camera. She has directed visually complex episodes of <i>Legends of Tomorrow</i>, as well as <i>All Rise</i> (OWN/WB), numerous episodes of <i>All American</i>, the spinoff <i>All American: Homecoming</i> (CW/Netflix), and <i>Found</i> (NBC).</p>
+        <p>Jes Macallan is a seasoned director and actor with a passion for character-driven storytelling. With over 130 episodes as a lead in major television series, including <i>DC's Legends of Tomorrow</i> (CW/Netflix, 7 seasons) and <i>Mistresses</i> (ABC/Hulu, 4 seasons), she brings a deep understanding of performance and narrative to her work behind the camera. She has directed visually complex episodes of <i>Legends of Tomorrow</i>, as well as <i>All Rise</i> (OWN/WB), numerous episodes of <i>All American</i>, the spinoff <i>All American: Homecoming</i> (CW/Netflix), and <i>Found</i> (NBC).</p>
         <p>Her artistic foundation began in classical dance at the age of three and continued through college, where she performed in competitive, professional companies. Trained extensively in ballet, jazz, modern, tap and musical theater, she studied techniques including Fosse, Graham, Ailey, Tharp, Cunningham and Balanchine. Macallan holds a BA from the University of Florida and studied abroad at Bocconi University in Milan. She brings energetic passion, clear communication and artistic vision to every set.</p>
       </div>
     </article>
-<article class="founder">
+<article class="founder rv">
       <figure><img src="nic-bishop.jpg" alt="Nic Bishop"></figure>
       <div>
         <h3>Nic Bishop</h3>
         <p class="role">Co-founder and Artistic Director</p>
         <p>Nic Bishop is an Australian actor who has built a nearly 30-year career across television, film and theater. He is best known internationally for starring in <i>Body of Proof</i> (ABC/Disney/Hulu) and <i>Covert Affairs</i> (USA/Peacock), and has appeared in series such as <i>Truth Be Told</i>, <i>Snowfall</i>, <i>Dominion</i>, <i>S.W.A.T.</i> and <i>Legends of Tomorrow</i>. His recent film work includes <i>Jesus Revolution</i>, <i>Woodlawn</i> and <i>The Royal</i>, in which he portrayed baseball legend George Brett.</p>
-        <p>A graduate of Australia’s National Institute of Dramatic Art (NIDA), Nic has taught screen acting for over 15 years in the U.S., Canada, Australia and South Africa. He has created numerous programs for the schools and studios he has taught with, most notably the highly successful Screen Actor program at NIDA. For many years, while living in Australia, Nic was appointed an Australia Day Ambassador, an honor recognizing high-achieving Australians in their field.</p>
+        <p>A graduate of Australia's National Institute of Dramatic Art (NIDA), Nic has taught screen acting for over 15 years in the U.S., Canada, Australia and South Africa. He has created numerous programs for the schools and studios he has taught with, most notably the highly successful Screen Actor program at NIDA. For many years, while living in Australia, Nic was appointed an Australia Day Ambassador, an honor recognizing high-achieving Australians in their field.</p>
       </div>
     </article>
     </div>
-    <div class="board-h" id="board-h">
-      <h3>Advisory board</h3>
-      <small>Select a name for the full bio</small>
-    </div>
-    <ul class="board" id="board"></ul>
+
+    <details class="board-wrap rv" id="board-wrap">
+      <summary><span class="bw-t">Advisory board</span><span class="bw-m">11 film, television and theater professionals</span><span class="bw-i" aria-hidden="true"></span></summary>
+      <p class="bw-hint">Select a name for the full bio</p>
+      <ul class="board" id="board"></ul>
+    </details>
   </div>
 </section>
 
-<section class="words" aria-labelledby="words-h">
-  <div class="container">
-    <h2 id="words-h">Why they’re with us</h2>
+<section class="band words" aria-labelledby="words-h">
+  <img src="bw-seats.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="rv">
+      <img class="rule" src="rule.png" alt="">
+      <h2 id="words-h">Why they're with us</h2>
+    </div>
     <div class="quotes" id="quotes"></div>
   </div>
 </section>
 
 <dialog id="bio" aria-label="Advisory board bio"><button class="x" type="button" aria-label="Close">Close</button><div class="bio-in"></div></dialog>
 
-<section class="involved" id="involved" aria-labelledby="inv-h">
-  <div class="container">
-    <img class="rule" src="rule.png" alt="">
-    <h2 id="inv-h">There’s a seat for you</h2>
-    <p class="lead">HIATUS is built by the people who join it. Here’s how to be part of the story.</p>
-    <ol class="seats">
-      <li><span class="seat-no" aria-hidden="true">A</span><h3>Partner with us</h3><p>Foundations, companies, schools and theaters who share our mission.</p></li>
-      <li><span class="seat-no" aria-hidden="true">B</span><h3>Support a production</h3><p>Donations are tax-deductible through our fiscal sponsor, Film Independent.</p></li>
-      <li><span class="seat-no" aria-hidden="true">C</span><h3>Mentor</h3><p>Film and television professionals ready to lead a department and guide a protégé.</p></li>
-      <li><span class="seat-no" aria-hidden="true">D</span><h3>Bring us a play</h3><p>Playwrights and theaters with a story ready for the screen.</p></li>
-    </ol>
-    <div class="partners">
-      <figure><img class="fi" src="film-independent.png" alt="Film Independent"><figcaption><b>Film Independent</b>Fiscal sponsor</figcaption></figure>
-      <figure><img class="sa" src="stella-adler.png" alt="Stella Adler Academy of Acting and Theatre, Los Angeles"><figcaption><b>Stella Adler Academy</b>Educational mentorship partner</figcaption></figure>
-    </div>
-    <div class="contact">
-      <div>
-        <h2>Get in touch</h2>
-        <p class="muted">Tell us how you’d like to be involved, and someone from the team will reply.</p>
-        <p>Or write to us directly:<br><a class="mail" href="mailto:HIATUSforartists@gmail.com">HIATUSforartists@gmail.com</a></p>
+<section id="involved" aria-labelledby="inv-h">
+  <div class="seat">
+    <img src="chairs-row-2x.jpg" alt="A row of empty chairs against a wall" loading="lazy">
+    <div class="wrap rv"><img class="rule" src="rule.png" alt=""><h2 id="inv-h">There's a seat for you</h2><p class="lead">HIATUS is built by the people who join it. Here's how to be part of the story.</p></div>
+  </div>
+  <div class="band" style="padding-top:clamp(32px,4vw,56px)">
+    <div class="wrap">
+      <div class="ways rv">
+        <div><h3>Partner with us</h3><p>Foundations, companies, schools and theaters who share our mission.</p></div>
+        <div><h3>Support a production</h3><p>Donations are tax-deductible through our fiscal sponsor, Film Independent.</p></div>
+        <div><h3>Mentor</h3><p>Film and television professionals ready to lead a department and guide a protégé.</p></div>
+        <div><h3>Bring us a play</h3><p>Playwrights and theaters with a story ready for the screen.</p></div>
       </div>
-      <form id="f" novalidate>
-        <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
-        <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-        <label>Organization<input id="f-org" name="org" autocomplete="organization"></label>
-        <label>I’m interested in
-          <select id="f-int" name="interest">
-            <option>Partnering</option><option>Supporting a production</option><option>Mentoring</option><option>Bringing a play</option><option>Something else</option>
-          </select>
-        </label>
-        <label class="full">Message<textarea id="f-msg" name="message"></textarea></label>
-        <button class="btn" type="submit">Send</button>
-        <p class="sent" id="sent" role="status" hidden></p>
-      </form>
+
+      <div class="contact">
+        <div class="rv">
+          <h2>Get in touch</h2>
+          <p class="mute">Tell us how you'd like to be involved, and someone from the team will reply.</p>
+          <p>Or write to us directly:<br><a class="mail" href="mailto:HIATUSforartists@gmail.com">HIATUSforartists@gmail.com</a></p>
+        </div>
+        <form id="f" novalidate>
+          <label>Name<input id="f-name" name="name" autocomplete="name" required></label>
+          <label>Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+          <label>Organization<input id="f-org" name="org" autocomplete="organization"></label>
+          <label>I'm interested in
+            <select id="f-int" name="interest">
+              <option>Partnering</option><option>Supporting a production</option><option>Mentoring</option><option>Bringing a play</option><option>Something else</option>
+            </select>
+          </label>
+          <label class="full">Message<textarea id="f-msg" name="message"></textarea></label>
+          <button class="btn solid" type="submit">Send</button>
+          <p class="sent" id="sent" role="status"></p>
+        </form>
+      </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer>
-  <div class="container">
-    <p class="closing">“This above all: to thine own self be true.”<cite>William Shakespeare</cite></p>
-    <div class="foot">
-      <div>
-        <a class="logo mark" href="#top">HIATUS</a>
-        <p style="margin-top:var(--space-sm)">Fiscal sponsorship provided by Film Independent, a nonprofit independent media arts organization. Donations are tax-deductible.</p>
-        <p><a class="mail" href="mailto:HIATUSforartists@gmail.com">HIATUSforartists@gmail.com</a></p>
+<footer class="band">
+  <div class="wrap">
+    <div class="sheet">
+      <img class="fi" src="film-independent.png" alt="Film Independent">
+      <div class="sheet-t">
+        <p><b>Fiscal sponsor:</b> <span>Film Independent,</span><br>a non-profit independent media arts organization</p>
+        <p><b>Educational partner:</b> <span>Stella Adler Academy of Acting</span></p>
       </div>
-      <div>
-        <p>Theater photography from Unsplash</p>
-        <p>Prototype for review. The contact form does not send messages yet.</p>
-      </div>
+      <img class="sa" src="stella-adler-color.png" alt="Stella Adler Academy of Acting and Theatre, Los Angeles">
     </div>
+    <div class="foot">
+      <a class="logo mark" href="#top">HIATUS</a>
+      <p><a class="mail" href="mailto:HIATUSforartists@gmail.com">HIATUSforartists@gmail.com</a></p>
+      <p class="quote">“This above all: to thine own self be true.”<span>William Shakespeare</span></p>
+    </div>
+    <p class="proto">Donations are tax-deductible through Film Independent. Photography from Unsplash. Prototype for review: the contact form does not send messages yet.</p>
   </div>
 </footer>
 
@@ -476,8 +524,13 @@ footer { background: var(--color-night); color: var(--color-ink); border-top: 1p
       sent.textContent = "Thanks, " + name + ". This prototype doesn't send messages yet, so please email HIATUSforartists@gmail.com for now.";
       form.reset();
     }
-    sent.hidden = false;
+    sent.style.display = "block";
   });
+  const nav = document.getElementById("nav");
+  const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"}) : null;
+  document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 }
 </script>
 </body>
