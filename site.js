@@ -61,4 +61,20 @@
   }
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"}) : null;
   document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+  // smooth scrolling only after the page has settled, so arriving on a #link jumps straight there
+  addEventListener("load", () => setTimeout(() => document.documentElement.classList.add("smooth"), 50));
+  // browsers without view transitions: fade out before going to another page
+  const root = document.documentElement;
+  if (root.classList.contains("fade") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.addEventListener("click", e => {
+      const a = e.target.closest("a[href]");
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || u.protocol === "mailto:" || (u.pathname === location.pathname && u.search === location.search)) return;
+      e.preventDefault(); root.classList.add("leaving");
+      setTimeout(() => { location.href = u.href; }, 220);
+    });
+    addEventListener("pageshow", () => root.classList.remove("leaving"));
+  }
 }
