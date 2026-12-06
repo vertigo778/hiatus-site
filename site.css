@@ -457,3 +457,8 @@ form{grid-template-columns:minmax(0,1fr)}
 /* Why plays: theatre toned right down, soft and out of focus */
 .plays>.bg{opacity:.14;filter:blur(4px) saturate(.6);transform:scale(1.05)}
 .plays::before{background:linear-gradient(180deg,rgba(6,10,18,.75),rgba(6,10,18,.55) 50%,rgba(6,10,18,.85))}
+/* Advisory board: seats toned right down, soft and out of focus */
+.bpage>.bg{opacity:.13;filter:blur(4px) saturate(.6);transform:scale(1.05)}
+.bpage::before{background:linear-gradient(180deg,rgba(6,10,18,.75),rgba(6,10,18,.55) 50%,rgba(6,10,18,.85))}
+/* Why they're with us: same calm backdrop */
+.words>img{opacity:.04}
