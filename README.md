@@ -2,7 +2,7 @@
 
 Static site for HIATUS, a nonprofit production company adapting stage plays into films with mentorship.
 
-No build step. `index.html` loads `tokens.css` and `base.css` and the images in this folder.
+No build step. Three pages (`index.html`, `team.html`, `board.html`) share `site.css`, `site.js` and `board.js` (advisory board data).
 
 ## Cloudflare Pages
 
