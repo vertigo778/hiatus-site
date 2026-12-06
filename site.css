@@ -443,3 +443,7 @@ form{grid-template-columns:minmax(0,1fr)}
 .people::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(2,4,10,.1),rgba(2,4,10,.7)),linear-gradient(180deg,rgba(2,4,10,.55),rgba(2,4,10,.2) 40%,rgba(6,10,18,.85))}
 .people>.wrap{position:relative}
 
+/* founders slides: chair pushed back so the words stay clear */
+.tpage>.bg,.people>.bg{opacity:.2;filter:blur(3px) saturate(.8);transform:scale(1.04)}
+.tpage::before,.people::before{background:linear-gradient(180deg,rgba(2,4,10,.7),rgba(2,4,10,.55) 50%,rgba(6,10,18,.9))}
+.tpage .founder p{color:var(--ink)}
