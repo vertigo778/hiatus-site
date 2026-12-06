@@ -59,7 +59,14 @@ p{margin:0 0 16px;max-width:64ch}
 .words-row span:nth-child(1){animation-delay:1.6s}.words-row span:nth-child(2){animation-delay:1.7s}.words-row span:nth-child(3){animation-delay:1.8s}.words-row span:nth-child(4){animation-delay:1.9s}.words-row span:nth-child(5){animation-delay:2s}.words-row span:nth-child(6){animation-delay:2.1s}
 .hero .lead{animation:up 1.3s var(--ease) 2.4s both}
 .hero>img{animation:push 14s var(--ease) both,lift 2.6s ease both}
-@media(prefers-reduced-motion:reduce){.wm img,.wm .word span,.words-row span,.hero .lead,.hero>img{animation:none!important}}
+/* after the entrance: a light glints along Jes's gold line, and the chair drifts slowly */
+@keyframes sheen{0%{background-position:-25% 0}28%,100%{background-position:125% 0}}
+@keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.09) translate(-1.2%,-.8%)}}
+.wm::after{content:"";position:absolute;left:.8%;top:0;width:98.6%;height:calc(var(--w)*.0085);pointer-events:none;background:linear-gradient(90deg,rgba(255,244,214,0),rgba(255,244,214,1) 50%,rgba(255,244,214,0)) no-repeat;background-size:22% 100%;background-position:-25% 0;-webkit-mask:url(rule.png) 0 0/100% 100% no-repeat;mask:url(rule.png) 0 0/100% 100% no-repeat;animation:sheen 6.5s ease-in-out 2.6s infinite}
+.wm::before{content:"";position:absolute;left:.8%;top:calc(var(--w)*.00425 - 24px);width:98.6%;height:48px;pointer-events:none;background:radial-gradient(closest-side,rgba(255,226,160,.55),rgba(255,226,160,0)) no-repeat;background-size:14% 100%;background-position:-25% 0;mix-blend-mode:screen;animation:sheen 6.5s ease-in-out 2.6s infinite}
+.hero>img{animation:push 14s var(--ease) both,lift 2.6s ease both,drift 26s ease-in-out 14s infinite alternate}
+.hero .copy .lead{margin-top:clamp(40px,6vw,96px)}
+@media(prefers-reduced-motion:reduce){.wm::after,.wm::before{animation:none;display:none}.wm img{animation:lift 1.2s ease .2s both!important}.wm .word span,.words-row span,.hero .lead{animation-name:lift!important}.hero>img{animation:lift 2s ease both!important}}
 
 /* inner pages */
 .phead{position:relative;overflow:hidden;background:#02040a;padding:clamp(150px,17vw,230px) max(5vw,16px) clamp(56px,7vw,96px)}
