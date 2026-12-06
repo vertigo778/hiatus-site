@@ -109,7 +109,7 @@ p{margin:0 0 16px;max-width:64ch}
 .dd-m{position:absolute;top:100%;left:50%;padding-top:12px;transform:translate(-50%,8px);opacity:0;visibility:hidden;transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s .35s}
 .dd.open .dd-m{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s var(--ease),transform .35s var(--ease)}
 @media(hover:hover){.dd:hover .dd-m{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .25s var(--ease),transform .35s var(--ease)}.dd:hover>button::after{transform:translateY(1px) rotate(-135deg)}}
-.dd-m>div{width:300px;display:grid;padding:8px;background:rgba(6,10,18,.97);border:1px solid rgba(196,155,71,.24);border-radius:2px;box-shadow:0 24px 48px rgba(0,0,0,.5)}
+.dd-m>div{width:240px;display:grid;padding:8px;background:rgba(6,10,18,.97);border:1px solid rgba(196,155,71,.24);border-radius:2px;box-shadow:0 24px 48px rgba(0,0,0,.5)}
 .links .dd-m a{display:block;padding:12px 14px;border-radius:2px;color:var(--ink);font-weight:600;line-height:1.35}
 .links .dd-m a small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--mute)}
 .links .dd-m a:hover{background:rgba(236,230,216,.06)}
@@ -348,3 +348,4 @@ form{grid-template-columns:minmax(0,1fr)}
 .logo{font-size:21px}
 .credit{display:none}
 }
+.aside{display:inline-block;font-size:.42em;font-weight:300;letter-spacing:0;color:var(--mute);vertical-align:middle;white-space:nowrap}
