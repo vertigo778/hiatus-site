@@ -37,7 +37,7 @@ p{margin:0 0 16px;max-width:64ch}
 }
 .veil{position:absolute;inset:0;z-index:5;background:#02040a;opacity:0;pointer-events:none}
 .anchor{display:block;height:0}
-.mission,#involved{background:var(--bg)}
+.mission,#involved-s{background:var(--bg)}
 .people{background:var(--bg2);border-top:1px solid var(--line);min-height:100svh;display:grid;align-items:center}
 .people .wrap{width:100%}
 .people .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,112px);align-items:center}
