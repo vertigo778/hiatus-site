@@ -1,4 +1,5 @@
 {
+
   const board = [
     {n:"Mary Lou Belli",img:"belli",r:"Director, Elsbeth. Three-time Emmy nominee",b:["Mary Lou Belli currently directs Elsbeth on CBS. She was recently nominated for her third Primetime Emmy for Comedy Directing for The Ms. Pat Show, where she also serves as Executive Producer. She has been directing television for over 30 years in many genres, from sitcoms to procedurals to documentaries. The latter garnered her two LA Local Emmys. She is currently one of the Governors at the Academy of Television Arts & Sciences."]},
     {n:"Patrick Cady, ASC",img:"cady",r:"Cinematographer and director, Bosch, Rectify",b:["Patrick “got hooked” working on set as the camera intern for Sir Roger Deakins ASC, BSC on the John Sayles film Passion Fish in 1991. A mere 10 years later he was the Director of Photography on Sayles’ Sunshine State, after shooting the Sundance winner Girlfight. He has also lensed features including The Lottery Ticket and Paint, as well as numerous TV series such as Cold Case, In Treatment, Suits and Bosch, and received an Emmy nomination for his cinematography on Insecure.","He has now moved to directing, starting on the highly regarded Rectify, which led to positive reviews in Vulture and the New York Times among others. He has also directed on Bosch, Bosch: Legacy and NCIS: Origins, and was a producer and director on Bad Robot’s Duster. He enjoys teaching workshops and being active in the Television Academy, the ASC and the Motion Picture Academy."],q:"I’m excited by the idea of teaching students on real sets helmed by seasoned pros. I think the genius is in using established stage plays as the source material, as it will help students understand how film is a unique art form, and will keep the pros focused on interpersonal stories. What a wonderful way to foster creativity and mentorship!"},
@@ -15,6 +16,8 @@
   const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const initials = n => n.replace(/,.*/,"").split(" ").filter(w => w.length > 1).map(w => w[0]).filter((c,i,a) => i === 0 || i === a.length - 1).join("");
   const face = (p, cls) => p.img ? `<img class="${cls}" src="board-${p.img}.jpg" alt="" loading="lazy">` : `<div class="${cls} ph" aria-hidden="true"><span>${esc(initials(p.n))}</span></div>`;
+  window.renderBoard = () => {
+    if (!document.getElementById("board")) return;
   document.getElementById("board").innerHTML = board.map((p,i) =>
     `<li><button class="card" type="button" data-i="${i}" aria-haspopup="dialog">${face(p,"shot")}<span class="cn">${esc(p.n)}</span><span class="cr">${esc(p.r)}</span></button></li>`
   ).join("");
@@ -29,4 +32,5 @@
   };
   document.getElementById("board").addEventListener("click", e => { const b = e.target.closest(".card"); if (b) open(+b.dataset.i); });
   dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".x")) dlg.close(); });
+  };
 }
