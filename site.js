@@ -67,6 +67,30 @@
       if ("ResizeObserver" in window) { const ro = new ResizeObserver(size); ro.observe(stack); signal.addEventListener("abort", () => ro.disconnect()); }
       addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(dim); } }, {passive:true, signal});
     }
+    // home page: Page Down / Page Up step one slide at a time
+    if (stack) document.addEventListener("keydown", e => {
+      if ((e.key !== "PageDown" && e.key !== "PageUp") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.target.closest && e.target.closest("input,textarea,select,dialog,[contenteditable]")) return;
+      const panels = [...stack.querySelectorAll(":scope > .panel")];
+      let top = stack.offsetTop; const tops = [], hs = [];
+      panels.forEach(p => { tops.push(top); hs.push(p.offsetHeight); top += p.offsetHeight; });
+      const y = scrollY, vh = innerHeight, end = top;
+      if (y >= end - 2 && e.key === "PageDown") return;
+      let i = 0; tops.forEach((t, k) => { if (t <= y + 2) i = k; });
+      const tall = hs[i] > vh + 2;
+      let target = null;
+      if (e.key === "PageDown") {
+        if (tall && y + vh < tops[i] + hs[i] - 2) target = Math.min(y + vh, tops[i] + hs[i] - vh);
+        else target = i + 1 < tops.length ? tops[i + 1] : null;
+      } else {
+        if (y > end + 2) target = null;
+        else if (y > tops[i] + 2) target = tall ? Math.max(tops[i], y - vh) : tops[i];
+        else target = i > 0 ? (hs[i - 1] > vh + 2 ? tops[i - 1] + hs[i - 1] - vh : tops[i - 1]) : 0;
+      }
+      if (target == null) return;
+      e.preventDefault();
+      scrollTo({top: target, behavior: reduce ? "auto" : "smooth"});
+    }, {signal});
     const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"}) : null;
     if (io) signal.addEventListener("abort", () => io.disconnect());
     document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
