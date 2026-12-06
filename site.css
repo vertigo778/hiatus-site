@@ -437,3 +437,8 @@ form{grid-template-columns:minmax(0,1fr)}
 @media(max-width:960px){.tpage .founder{grid-template-columns:minmax(0,1fr)}.tpage .founder figure{max-width:220px}}
 @media(max-width:720px){.bpage .board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:721px){.bpage .shot{aspect-ratio:auto;height:clamp(110px,21vh,220px)}.bpage .board{gap:16px 16px}.bpage .shead{margin-bottom:clamp(16px,3vh,32px)}}
+
+.people{position:relative;overflow:hidden;background:#02040a}
+.people>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;opacity:.4}
+.people::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(2,4,10,.1),rgba(2,4,10,.7)),linear-gradient(180deg,rgba(2,4,10,.55),rgba(2,4,10,.2) 40%,rgba(6,10,18,.85))}
+.people>.wrap{position:relative}
