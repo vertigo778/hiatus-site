@@ -38,14 +38,19 @@ p{margin:0 0 16px;max-width:64ch}
 .veil{position:absolute;inset:0;z-index:5;background:#02040a;opacity:0;pointer-events:none}
 .anchor{display:block;height:0}
 .mission,#involved{background:var(--bg)}
-.people{background:var(--bg2);border-top:1px solid var(--line)}
-.people .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,112px);align-items:start}
+.people{background:var(--bg2);border-top:1px solid var(--line);min-height:100svh;display:grid;align-items:center}
+.people .wrap{width:100%}
+.people .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,112px);align-items:center}
 .people h2{margin-bottom:16px}
 .people .more{display:inline-flex;align-items:center;gap:10px;margin-top:8px;color:var(--gold);font-weight:600;text-decoration:none}
 .people .more::after{content:"\2192";transition:transform .3s var(--ease)}
 .people .more:hover::after{transform:translateX(4px)}
-.faces{display:flex;gap:12px;margin-bottom:24px}
-.faces img{width:72px;height:90px;object-fit:cover;border-radius:2px;filter:grayscale(1) contrast(1.05)}
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.faces figure{margin:0}
+.faces img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:2px;filter:grayscale(1) contrast(1.05)}
+.faces figcaption{margin-top:14px;font-weight:600;font-size:16px}
+.faces figcaption span{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:2px}
+.people .lead{color:var(--soft)}
 
 /* hero entrance: the rule draws across, the letters rise, the words follow */
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
