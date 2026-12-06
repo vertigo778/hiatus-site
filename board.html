@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advisory board | HIATUS</title>
+<meta name="description" content="HIATUS is a nonprofit production company bringing powerful stories from stage to screen, creating meaningful opportunities for working artists while inspiring the next generation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo mark" href="index.html" aria-label="HIATUS home">HIATUS</a>
+    <button class="menu-t" type="button" aria-expanded="false" aria-controls="links"><span></span><span></span><span class="sr">Menu</span></button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#how">How it works</a>
+      <a href="team.html">Founders</a>
+      <div class="dd cur">
+        <button type="button" aria-expanded="false" aria-controls="dd-board">Advisory board</button>
+        <div class="dd-m" id="dd-board"><div>
+          <a href="board.html" aria-current="page">Meet the board<small>Eleven film, television and theater professionals</small></a>
+          <a href="board.html#quotes">Why they're with us<small>In their own words</small></a>
+        </div></div>
+      </div>
+      <a class="btn solid" href="index.html#involved">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<header class="phead">
+  <img src="bw-seats.jpg" alt="">
+  <div class="wrap">
+    <img class="rule" src="rule.png" alt="">
+    <h1>Advisory board</h1>
+    <p class="lead">Eleven film, television and theater professionals who guide HIATUS. Select a name for the full bio.</p>
+  </div>
+</header>
+<section class="band inner" aria-label="Advisory board members">
+  <div class="wrap">
+    <ul class="board rv" id="board"></ul>
+  </div>
+</section>
+<span class="anchor" id="quotes"></span>
+<section class="band words" aria-labelledby="words-h">
+  <img src="bw-seats.jpg" alt="" loading="lazy">
+  <div class="wrap">
+    <div class="rv">
+      <img class="rule" src="rule.png" alt="">
+      <h2 id="words-h">Why they're with us</h2>
+    </div>
+    <div class="quotes" id="quote-list"></div>
+  </div>
+</section>
+
+<dialog id="bio" aria-label="Advisory board bio"><button class="x" type="button" aria-label="Close">Close</button><div class="bio-in"></div></dialog>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="sheet">
+      <img class="fi" src="film-independent.png" alt="Film Independent">
+      <div class="sheet-t">
+        <p><b>Fiscal sponsor:</b> <span>Film Independent,</span><br>a non-profit independent media arts organization</p>
+        <p><b>Educational partner:</b> <span>Stella Adler Academy of Acting</span></p>
+      </div>
+      <img class="sa" src="stella-adler-color.png" alt="Stella Adler Academy of Acting and Theatre, Los Angeles">
+    </div>
+    <div class="foot">
+      <a class="logo mark" href="index.html">HIATUS</a>
+      <p><a class="mail" href="mailto:HIATUSforartists@gmail.com">HIATUSforartists@gmail.com</a></p>
+    </div>
+    <p class="proto">Donations are tax-deductible through Film Independent. Photography from Unsplash. Prototype for review: the contact form does not send messages yet.</p>
+
+    <p class="quote">“This above all: to thine own self be true.”<span>William Shakespeare</span></p>  </div>
+</footer>
+
+<script src="board.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

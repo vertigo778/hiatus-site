@@ -4,264 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HIATUS</title>
+<meta name="description" content="HIATUS is a nonprofit production company bringing powerful stories from stage to screen, creating meaningful opportunities for working artists while inspiring the next generation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
-<style>
-/* VOICE a nonprofit film studio's front door: hushed, theatrical, a house before curtain
-   IDEA the theater with the house lights down; one empty chair waits in a work light
-   PICTURE the empty chair full bleed; a drawn spotlight on a chair; empty seats waiting for an audience
-   COLOUR night navy ground, ivory ink, HIATUS gold #C49B47 as the only accent, light as haze
-   TYPE Special Elite for the wordmark, acts and title cards; Montserrat for everything else
-   LAYOUT full-bleed scenes between calm editorial bands; stacks on phones */
-:root{color-scheme:dark;--bg:#060a12;--bg2:#0a111e;--line:rgba(236,230,216,.12);--ink:#ece6d8;--soft:#cfc9bc;--mute:#9ea7b5;--gold:#C49B47;--gold2:#d8b56a;--ease:cubic-bezier(.22,1,.36,1)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Montserrat,system-ui,sans-serif;overflow-x:clip}
-body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-img{max-width:100%;display:block}
-a{color:inherit}
-h2{font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.02em;margin:0 0 24px;text-wrap:balance}
-h3{font-weight:600;font-size:19px;line-height:1.3;margin:0 0 8px}
-p{margin:0 0 16px;max-width:64ch}
-.band{padding-block:clamp(72px,10vw,144px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.rule{display:block;width:min(200px,50%);height:auto;margin:0 0 18px;max-width:100%}
-.mark{font-family:"Special Elite",Courier,monospace;font-weight:400}
-.lead{font-size:clamp(18px,1.6vw,21px);font-weight:300;color:var(--ink);line-height:1.6}
-.mute{color:var(--mute)}
-.act{display:block;font-family:"Special Elite",Courier,monospace;color:var(--gold);font-size:17px;margin-bottom:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:2px;font:500 15px/1 Montserrat,sans-serif;text-decoration:none;border:1px solid var(--gold);cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
-.btn.solid{background:var(--gold);color:#0b0f18}
-.btn.solid:hover{background:var(--gold2)}
-.btn.ghost{color:var(--ink);background:rgba(6,10,18,.2);border-color:rgba(236,230,216,.32)}
-.btn.ghost:hover{background:rgba(236,230,216,.08);border-color:rgba(236,230,216,.6)}
-.btn:focus-visible,.card:focus-visible,.x:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-
-/* reveal: the one motion, house lights coming up on each scene */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
-.js .rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}.hero>img{animation:none!important}}
-
-/* nav */
-.nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background-color .4s var(--ease),border-color .4s var(--ease);border-bottom:1px solid transparent}
-.nav.solid{background:rgba(6,10,18,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom-color:rgba(196,155,71,.16)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);max-width:none}
-.logo{font-size:24px;letter-spacing:.3em;color:var(--gold);text-decoration:none;white-space:nowrap}
-.links{display:flex;align-items:center;gap:clamp(14px,2.6vw,36px);font-size:14px;font-weight:500}
-.links a{text-decoration:none;color:rgba(236,230,216,.72);padding:10px 0}
-.links a:hover{color:var(--ink)}
-.links .btn{min-height:40px;padding:0 18px;color:#0b0f18}
-
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:#02040a}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 58%;transform:scale(1.04);animation:push 14s var(--ease) both}
-@keyframes push{from{transform:scale(1.12)}to{transform:scale(1.04)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 34% 60% at 62% 18%,rgba(216,181,106,.13),transparent 70%),radial-gradient(ellipse 70% 55% at 50% 62%,rgba(2,4,10,.62),rgba(2,4,10,.15) 75%),linear-gradient(180deg,rgba(2,4,10,.7) 0%,rgba(2,4,10,0) 22%,rgba(2,4,10,0) 70%,rgba(6,10,18,1) 100%)}
-.hero .wrap{position:relative;z-index:2;width:100%;max-width:none;padding:clamp(100px,12vw,140px) max(4vw,12px) clamp(48px,6vw,88px)}
-.hero .copy{max-width:none;text-align:center}
-.wm{--w:min(86vw,1320px);position:relative;display:block;width:var(--w);margin:0 auto 32px;padding-top:calc(var(--w)*.024);text-align:left}
-.wm img{position:absolute;left:.8%;top:0;width:98.6%;height:calc(var(--w)*.0085)}
-.wm .word{font-size:calc(var(--w)/5.47);letter-spacing:.4em;margin:0 -.4em 0 0;line-height:1;white-space:nowrap}
-.hero .copy p{margin-inline:auto}
-.words-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:calc(var(--w)*1.0731);margin-left:calc(var(--w)*-.0366);margin-top:calc(var(--w)*-.034)}
-.words-row span{text-align:center;white-space:nowrap;font-weight:700;font-size:clamp(10px,calc(var(--w)*.026),34px);line-height:1.2;color:#fff;text-shadow:0 0 6px rgba(216,181,106,.9),0 0 18px rgba(196,155,71,.55)}
-.hrule{display:block;height:auto;max-width:100%}
-.hero .lead{margin-inline:auto;max-width:60ch}
-.hero .cta{justify-content:center}
-.word{color:var(--gold);text-shadow:0 2px 24px rgba(2,4,10,.6)}
-.tag{font-size:clamp(22px,2.6vw,34px);font-weight:400;margin:0 0 16px}
-.hero .lead{margin-bottom:36px;color:var(--soft)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.credit{text-align:left;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:clamp(48px,7vw,88px);padding-top:20px;border-top:1px solid rgba(236,230,216,.14);font-size:13px;color:var(--mute)}
-
-/* title card */
-.card-t{position:relative;overflow:hidden;padding:clamp(160px,20vw,280px) max(5vw,16px) clamp(96px,12vw,180px);text-align:center;background:radial-gradient(ellipse 50% 70% at 50% 0%,rgba(196,155,71,.1),transparent 70%),var(--bg)}
-.card-t>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 20%;opacity:.55}
-.card-t::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(6,10,18,.1) 30%,rgba(6,10,18,.35) 70%,var(--bg) 100%)}
-.card-t p{position:relative;margin:0 auto;max-width:none;font-family:"Special Elite",Courier,monospace;font-size:clamp(30px,5vw,64px);line-height:1.15;color:var(--ink);text-wrap:balance}
-.card-t p span{color:var(--gold)}
-
-/* mission */
-.mission .wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:860px;gap:clamp(40px,7vw,112px);align-items:center}
-.acro{list-style:none;margin:0;padding:0;font-size:clamp(26px,3.2vw,42px);font-weight:300;line-height:1.3}
-.acro b{font-family:"Special Elite",Courier,monospace;font-weight:400;color:var(--gold);font-size:1.3em;margin-right:2px}
-
-/* stage (why plays) */
-.plays{background:var(--bg2)}
-.plays .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,7vw,112px);align-items:center}
-.stage{position:relative;aspect-ratio:4/5;background:#03060d;overflow:hidden;border-radius:2px}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
-.points{display:grid;gap:28px;margin:40px 0 0;padding:0;list-style:none}
-.points li{border-top:1px solid var(--line);padding-top:20px}
-.points p{margin:0;color:var(--mute)}
-
-/* how */
-.how{position:relative;overflow:hidden;background:radial-gradient(ellipse 40% 80% at 85% -10%,rgba(160,180,220,.1),transparent 70%),var(--bg)}
-.how>img{position:absolute;left:0;right:0;top:0;width:100%;height:min(78%,640px);object-fit:cover;object-position:center 60%;opacity:.3;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 25%,#000 45%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 25%,#000 45%,transparent 100%)}
-.how .wrap{position:relative}
-.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.steps li{padding:28px clamp(16px,2.4vw,32px) 8px;border-left:1px solid var(--line)}
-.steps li:first-child{border-left-color:var(--gold)}
-.steps p{color:var(--mute);margin:0}
-.flow{max-width:none;margin:72px 0 0;padding:24px 0;border-block:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;font-weight:500;font-size:clamp(14px,1.25vw,16px)}
-.flow span+span::before{content:"\2192";margin-right:14px;color:var(--gold);font-weight:400}
-
-/* impact */
-.impact{position:relative;background:#02040a;overflow:hidden}
-.impact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%;opacity:.26}
-.impact::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(2,4,10,.4) 30%,rgba(2,4,10,.4) 70%,var(--bg) 100%)}
-.impact .wrap{position:relative}
-.impact h2{text-align:center}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px}
-.three>div{padding:8px clamp(16px,3vw,44px);text-align:center}
-.three>div+div{border-left:1px solid var(--line)}
-.three svg{width:44px;height:44px;margin:0 auto 20px;display:block}
-.three h3{font-size:22px;font-weight:500}
-.three p{margin:0 auto;color:var(--soft)}
-
-/* team */
-.founders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);margin-top:48px}
-.founder figure{max-width:420px;margin:0 0 28px;position:relative;overflow:hidden;aspect-ratio:4/5;background:#0b1220}
-.founder figure img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:grayscale(1) contrast(1.08) brightness(.92);transition:filter .6s var(--ease),transform 1.2s var(--ease)}
-.founder:hover figure img{filter:grayscale(.2) contrast(1.05);transform:scale(1.02)}
-.founder figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(6,10,18,.7))}
-.role{color:var(--gold);font-weight:500;margin:0 0 20px}
-.founder h3{font-size:clamp(26px,2.8vw,34px);font-weight:400;margin:0 0 4px}
-.founder p{color:var(--soft);font-size:15px}
-.board-wrap{margin-top:clamp(72px,9vw,120px);border-block:1px solid var(--line)}
-.board-wrap summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:28px 0;cursor:pointer}
-.board-wrap summary::-webkit-details-marker{display:none}
-.board-wrap summary:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
-.bw-t{font-size:clamp(28px,3vw,40px);font-weight:400}
-.bw-m{color:var(--mute);font-size:15px;flex:1}
-.bw-i{width:44px;height:44px;border:1px solid rgba(236,230,216,.28);border-radius:50%;position:relative;transition:border-color .2s var(--ease),transform .3s var(--ease)}
-.bw-i::before,.bw-i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:var(--gold);transform:translate(-50%,-50%)}
-.bw-i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease)}
-.board-wrap summary:hover .bw-i{border-color:var(--gold)}
-.board-wrap[open] .bw-i::after{transform:translate(-50%,-50%) rotate(0deg)}
-.bw-hint{font-size:13px;color:var(--mute);margin:0 0 8px}
-.board-wrap .board{margin:16px 0 40px}
-.board-h-old{margin-top:clamp(72px,9vw,120px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;border-top:1px solid var(--line);padding-top:40px}
-.board-h h3{font-size:clamp(28px,3vw,40px);font-weight:400;margin:0}
-.board-h small{font-size:13px;color:var(--mute)}
-.board{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:36px 20px}
-.card{display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
-.shot{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;margin-bottom:14px;filter:brightness(.85) contrast(1.05);transition:filter .4s var(--ease)}
-.card:hover .shot{filter:brightness(1.05) contrast(1.05)}
-.card .cn{transition:color .3s var(--ease)}
-.card:hover .cn{color:var(--gold2)}
-.ph{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 30%,#16213a,#0b1220)}
-.ph span{font-size:32px;font-weight:400;color:#7d879a;letter-spacing:.06em}
-.cn{display:block;font-size:16px;font-weight:600;line-height:1.3}
-.cr{display:block;font-size:13px;line-height:1.5;color:var(--mute);margin-top:4px}
-
-/* quotes */
-.words{position:relative;background:var(--bg2);overflow:hidden}
-.words>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.07}
-.words .wrap{position:relative}
-.quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 72px;margin-top:48px}
-.q{margin:0;display:flex;flex-direction:column;gap:24px}
-.q blockquote{margin:0;font-size:clamp(17px,1.4vw,19px);font-weight:300;line-height:1.7;color:var(--ink)}
-.q blockquote::before{content:"\201C";display:block;font-family:"Special Elite",Courier,monospace;font-size:64px;line-height:.6;color:var(--gold);margin-bottom:14px}
-.q figcaption{display:flex;align-items:center;gap:16px;margin-top:auto;padding-top:20px;border-top:1px solid var(--line)}
-.qs{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;filter:grayscale(1)}
-.qs.ph span{font-size:15px}
-.q figcaption b{display:block;font-weight:600}
-.q figcaption span{font-size:13px;color:var(--mute);line-height:1.45}
-dialog{width:min(900px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:0;border:1px solid rgba(236,230,216,.14);border-radius:4px;background:var(--bg2);color:var(--ink)}
-dialog::backdrop{background:rgba(2,4,10,.86);backdrop-filter:blur(4px)}
-.bio-in{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:36px;padding:44px}
-.bshot{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
-.bio-in h3{font-size:30px;font-weight:400;margin:0 0 4px}
-.bio-in p{color:var(--soft);font-size:15px}
-.bq{margin:24px 0 0;padding-left:16px;border-left:1px solid var(--gold);color:var(--ink);font-size:15px;line-height:1.7}
-.x{position:absolute;top:12px;right:12px;min-height:40px;padding:0 16px;background:none;color:var(--mute);border:1px solid rgba(236,230,216,.2);border-radius:2px;font:500 14px Montserrat,sans-serif;cursor:pointer}
-.x:hover{color:var(--ink)}
-
-/* involved */
-.seat{position:relative;min-height:clamp(420px,62vw,760px);display:grid;align-items:end;overflow:hidden;background:#02040a}
-.seat>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;filter:none}
-.seat::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 30%,rgba(216,181,106,.12),transparent 70%),linear-gradient(180deg,var(--bg) 0%,rgba(6,10,18,0) 25%,rgba(6,10,18,.2) 55%,var(--bg) 100%)}
-.seat .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(32px,5vw,64px);text-align:center}
-.seat .rule{margin-inline:auto}
-.seat h2{margin:0;font-size:clamp(40px,6vw,80px)}
-.seat .lead{margin:20px auto 0;color:var(--soft)}
-.ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:8px;border-top:1px solid var(--line)}
-.ways div{padding:32px clamp(16px,2.4vw,32px) 8px 0}
-.ways div+div{padding-left:clamp(16px,2.4vw,32px);border-left:1px solid var(--line)}
-.ways p{color:var(--mute);margin:0;font-size:15px}
-.partners{display:flex;flex-wrap:wrap;align-items:center;gap:24px clamp(32px,6vw,88px);margin-top:80px;padding:36px 0;border-block:1px solid var(--line)}
-.partners figure{margin:0;display:flex;align-items:center;gap:20px}
-.partners figcaption{font-size:14px;color:var(--mute);line-height:1.4}
-.partners figcaption b{display:block;color:var(--ink);font-weight:600}
-.fi,.sa{height:84px;width:auto}
-.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,7vw,112px);margin-top:80px}
-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-label{display:grid;gap:6px;font-size:14px;font-weight:500}
-label.full{grid-column:1/-1}
-input,select,textarea{font:16px Montserrat,sans-serif;color:var(--ink);background:rgba(236,230,216,.03);border:1px solid rgba(236,230,216,.16);border-radius:2px;padding:12px 14px;min-height:50px;width:100%;transition:border-color .2s var(--ease)}
-input:hover,select:hover,textarea:hover{border-color:rgba(236,230,216,.3)}
-textarea{min-height:130px;resize:vertical}
-select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
-select option{background:var(--bg2)}
-form .btn{justify-self:start}
-.sent{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:2px;border:1px solid var(--line);background:var(--bg2);display:none}
-.mail{font-weight:500;color:var(--gold);overflow-wrap:anywhere}
-
-/* footer */
-footer{position:relative;background:#02040a;border-top:1px solid rgba(196,155,71,.22)}
-.sheet{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(24px,5vw,72px);padding-bottom:clamp(40px,6vw,72px)}
-.sheet .fi{height:clamp(96px,11vw,150px);width:auto}
-.sheet .sa{height:clamp(96px,11vw,150px);width:auto}
-.sheet-t{text-align:center}
-.sheet-t p{margin:0 auto 18px;max-width:none;font-size:clamp(16px,1.7vw,22px);line-height:1.45;color:var(--ink)}
-.sheet-t b{font-weight:600;text-transform:uppercase;letter-spacing:.02em}
-.sheet-t span{color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.02em}
-.foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:16px 40px;padding-top:28px;border-top:1px solid var(--line)}
-.foot p{margin:0;font-size:14px;color:var(--mute)}
-footer .logo{font-size:28px}
-.quote{font-family:"Special Elite",Courier,monospace;font-size:clamp(18px,1.8vw,24px);color:var(--soft);text-align:center;max-width:none;margin:56px auto 0;padding-top:40px;border-top:1px solid var(--line)}
-.quote span{display:block;font-family:Montserrat,sans-serif;font-size:13px;color:var(--mute);margin-top:8px}
-.proto{font-size:12px;color:#6f7889;margin-top:28px;grid-column:1/-1}
-
-@media(max-width:960px){
-.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
-.steps li:nth-child(3){border-left-color:var(--line)}
-.ways{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ways div:nth-child(3){padding-left:0;border-left:0}
-.mission .wrap,.plays .wrap,.contact{grid-template-columns:minmax(0,1fr)}
-.stage{aspect-ratio:16/11}
-.quotes{gap:48px 32px}
-}
-@media(max-width:720px){
-.links a:not(.btn){display:none}
-.hero{align-items:end}
-.hero>img{object-position:66% 55%}
-.hero::before{background:linear-gradient(180deg,rgba(2,4,10,.6) 0%,rgba(2,4,10,0) 20%,rgba(2,4,10,.3) 45%,rgba(2,4,10,.96) 72%,var(--bg) 100%)}
-.three{grid-template-columns:minmax(0,1fr);gap:40px}
-.three>div+div{border-left:0;border-top:1px solid var(--line);padding-top:40px}
-.founders{grid-template-columns:minmax(0,1fr);gap:56px}
-.founder figure{max-width:380px}
-.sheet{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sheet-t{grid-column:1/-1;grid-row:1}.sheet .fi{justify-self:start}.sheet .sa{justify-self:end}
-.foot{flex-direction:column}
-}
-@media(max-width:600px){
-.steps,.ways{grid-template-columns:minmax(0,1fr)}
-.steps li,.steps li:first-child{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}
-.steps li:first-child{border-top-color:var(--gold)}
-.ways div,.ways div+div{padding:24px 0 0;border-left:0}
-.ways div+div{border-top:1px solid var(--line);margin-top:24px}
-form{grid-template-columns:minmax(0,1fr)}
-.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
-.quotes{grid-template-columns:minmax(0,1fr);gap:48px}
-.bio-in{grid-template-columns:minmax(0,1fr);padding:56px 20px 24px;gap:20px}
-.bshot{max-width:200px}
-.fi,.sa{height:64px}
-.logo{font-size:21px}
-.credit{display:none}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -269,31 +16,35 @@ form{grid-template-columns:minmax(0,1fr)}
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="logo mark" href="#top" aria-label="HIATUS home">HIATUS</a>
-    <nav class="links" aria-label="Main">
+    <button class="menu-t" type="button" aria-expanded="false" aria-controls="links"><span></span><span></span><span class="sr">Menu</span></button>
+    <nav class="links" id="links" aria-label="Main">
       <a href="#about">About</a>
       <a href="#how">How it works</a>
-      <a href="#team">Team</a>
+      <a href="team.html">Founders</a>
+      <div class="dd">
+        <button type="button" aria-expanded="false" aria-controls="dd-board">Advisory board</button>
+        <div class="dd-m" id="dd-board"><div>
+          <a href="board.html">Meet the board<small>Eleven film, television and theater professionals</small></a>
+          <a href="board.html#quotes">Why they're with us<small>In their own words</small></a>
+        </div></div>
+      </div>
       <a class="btn solid" href="#involved">Get involved</a>
     </nav>
   </div>
 </header>
 
-<main id="top">
-<section class="hero" aria-label="Introduction">
+<main id="top" class="stack">
+<section class="hero panel" aria-label="Introduction">
   <img src="chair.jpg" alt="An empty wooden chair on a dark stage">
   <div class="wrap">
     <div class="copy">
-      <div class="wm"><img src="rule.png" alt=""><h1 class="word mark" aria-label="HIATUS: Helping Inspire Artists Through United Support">HIATUS</h1><div class="words-row" aria-hidden="true"><span>Helping</span><span>Inspire</span><span>Artists</span><span>Through</span><span>United</span><span>Support</span></div></div>
+      <div class="wm"><img src="rule.png" alt=""><h1 class="word mark" aria-label="HIATUS: Helping Inspire Artists Through United Support"><span aria-hidden="true">H</span><span aria-hidden="true">I</span><span aria-hidden="true">A</span><span aria-hidden="true">T</span><span aria-hidden="true">U</span><span aria-hidden="true">S</span></h1><div class="words-row" aria-hidden="true"><span>Helping</span><span>Inspire</span><span>Artists</span><span>Through</span><span>United</span><span>Support</span></div></div>
       <p class="lead">A nonprofit production company bringing powerful stories from stage to screen, creating meaningful opportunities for working artists while inspiring the next generation.</p>
-      <div class="cta">
-        <a class="btn solid" href="#involved">Get involved</a>
-        <a class="btn ghost" href="#about">Learn more</a>
-      </div>
     </div>
   </div>
 </section>
-
-<section class="band mission" id="about">
+<span class="anchor" id="about"></span>
+<section class="band mission panel">
   <div class="wrap">
     <div class="rv">
       <img class="rule" src="rule.png" alt="">
@@ -304,12 +55,12 @@ form{grid-template-columns:minmax(0,1fr)}
   </div>
 </section>
 
-<section class="card-t" aria-label="Our promise">
+<section class="card-t panel" aria-label="Our promise">
   <img src="spotlight.jpg" alt="" loading="lazy">
   <p class="rv">We don't just make films.<br><span>We make futures.</span></p>
 </section>
 
-<section class="band plays" aria-labelledby="plays-h">
+<section class="band plays panel" aria-labelledby="plays-h">
   <div class="wrap">
     <div class="stage rv"><img src="chair-spot.jpg" alt="A single wooden chair in a pool of stage light" loading="lazy"></div>
     <div class="rv">
@@ -325,8 +76,8 @@ form{grid-template-columns:minmax(0,1fr)}
     </div>
   </div>
 </section>
-
-<section class="band how" id="how" aria-labelledby="how-h">
+<span class="anchor" id="how"></span>
+<section class="band how panel" aria-labelledby="how-h">
   <img src="stage.jpg" alt="" loading="lazy">
   <div class="wrap">
     <div class="rv">
@@ -339,11 +90,11 @@ form{grid-template-columns:minmax(0,1fr)}
       <li><span class="act">Act three</span><h3>Make the film</h3><p>Protégés shadow their mentors through pre-production, the shoot and post, with daily check-ins and debriefs.</p></li>
       <li><span class="act">Curtain call</span><h3>Share it live</h3><p>Each film premieres at a public screening, followed by a Q&amp;A with the mentors and protégés.</p></li>
     </ol>
-    <p class="flow rv" aria-label="Play, screen adaptation, film production, mentorship, audience, repeat"><span>Play</span><span>Screen adaptation</span><span>Film production</span><span>Mentorship</span><span>Audience</span><span>Repeat</span></p>
+    <p class="flow rv" aria-label="Play, screen adaptation, film production, mentorship, audience, repeat"><span>Play</span><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M0 8h28" stroke="currentColor" stroke-width="3.2"/><path d="M22 1.5 32 8l-10 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/></svg><span>Screen adaptation</span><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M0 8h28" stroke="currentColor" stroke-width="3.2"/><path d="M22 1.5 32 8l-10 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/></svg><span>Film production</span><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M0 8h28" stroke="currentColor" stroke-width="3.2"/><path d="M22 1.5 32 8l-10 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/></svg><span>Mentorship</span><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M0 8h28" stroke="currentColor" stroke-width="3.2"/><path d="M22 1.5 32 8l-10 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/></svg><span>Audience</span><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M0 8h28" stroke="currentColor" stroke-width="3.2"/><path d="M22 1.5 32 8l-10 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="miter"/></svg><span>Repeat</span></p>
   </div>
 </section>
 
-<section class="band impact" aria-labelledby="impact-h">
+<section class="band impact panel" aria-labelledby="impact-h">
   <img src="seats.jpg" alt="" loading="lazy">
   <div class="wrap">
     <h2 id="impact-h" class="rv">One production. Three impacts.</h2>
@@ -367,55 +118,25 @@ form{grid-template-columns:minmax(0,1fr)}
   </div>
 </section>
 
-<section class="band" id="team" aria-labelledby="team-h">
+<section class="band people panel" aria-labelledby="people-h">
   <div class="wrap">
     <div class="rv">
       <img class="rule" src="rule.png" alt="">
-      <h2 id="team-h">The people behind HIATUS</h2>
+      <h2 id="people-h">Founded by working artists</h2>
+      <div class="faces"><img src="jes-macallan.jpg" alt="Jes Macallan" loading="lazy"><img src="nic-bishop.jpg" alt="Nic Bishop" loading="lazy"></div>
+      <p class="mute">Director and actor Jes Macallan and actor and acting teacher Nic Bishop created HIATUS to bring great plays to the screen and mentor the next generation.</p>
+      <a class="more" href="team.html">Meet the founders</a>
     </div>
-    <div class="founders">
-<article class="founder rv">
-      <figure><img src="jes-macallan.jpg" alt="Jes Macallan"></figure>
-      <div>
-        <h3>Jes Macallan</h3>
-        <p class="role">Co-founder and Executive Director</p>
-        <p>Jes Macallan is a seasoned director and actor with a passion for character-driven storytelling. With over 130 episodes as a lead in major television series, including <i>DC's Legends of Tomorrow</i> (CW/Netflix, 7 seasons) and <i>Mistresses</i> (ABC/Hulu, 4 seasons), she brings a deep understanding of performance and narrative to her work behind the camera. She has directed visually complex episodes of <i>Legends of Tomorrow</i>, as well as <i>All Rise</i> (OWN/WB), numerous episodes of <i>All American</i>, the spinoff <i>All American: Homecoming</i> (CW/Netflix), and <i>Found</i> (NBC).</p>
-        <p>Her artistic foundation began in classical dance at the age of three and continued through college, where she performed in competitive, professional companies. Trained extensively in ballet, jazz, modern, tap and musical theater, she studied techniques including Fosse, Graham, Ailey, Tharp, Cunningham and Balanchine. Macallan holds a BA from the University of Florida and studied abroad at Bocconi University in Milan. She brings energetic passion, clear communication and artistic vision to every set.</p>
-      </div>
-    </article>
-<article class="founder rv">
-      <figure><img src="nic-bishop.jpg" alt="Nic Bishop"></figure>
-      <div>
-        <h3>Nic Bishop</h3>
-        <p class="role">Co-founder and Artistic Director</p>
-        <p>Nic Bishop is an Australian actor who has built a nearly 30-year career across television, film and theater. He is best known internationally for starring in <i>Body of Proof</i> (ABC/Disney/Hulu) and <i>Covert Affairs</i> (USA/Peacock), and has appeared in series such as <i>Truth Be Told</i>, <i>Snowfall</i>, <i>Dominion</i>, <i>S.W.A.T.</i> and <i>Legends of Tomorrow</i>. His recent film work includes <i>Jesus Revolution</i>, <i>Woodlawn</i> and <i>The Royal</i>, in which he portrayed baseball legend George Brett.</p>
-        <p>A graduate of Australia's National Institute of Dramatic Art (NIDA), Nic has taught screen acting for over 15 years in the U.S., Canada, Australia and South Africa. He has created numerous programs for the schools and studios he has taught with, most notably the highly successful Screen Actor program at NIDA. For many years, while living in Australia, Nic was appointed an Australia Day Ambassador, an honor recognizing high-achieving Australians in their field.</p>
-      </div>
-    </article>
-    </div>
-
-    <details class="board-wrap rv" id="board-wrap">
-      <summary><span class="bw-t">Advisory board</span><span class="bw-m">11 film, television and theater professionals</span><span class="bw-i" aria-hidden="true"></span></summary>
-      <p class="bw-hint">Select a name for the full bio</p>
-      <ul class="board" id="board"></ul>
-    </details>
-  </div>
-</section>
-
-<section class="band words" aria-labelledby="words-h">
-  <img src="bw-seats.jpg" alt="" loading="lazy">
-  <div class="wrap">
     <div class="rv">
       <img class="rule" src="rule.png" alt="">
-      <h2 id="words-h">Why they're with us</h2>
+      <h2>Guided by an advisory board</h2>
+      <p class="mute">Eleven film, television and theater professionals, from directors and showrunners to an Emmy-winning casting director, lend their experience to every production.</p>
+      <a class="more" href="board.html">Meet the advisory board</a>
     </div>
-    <div class="quotes" id="quotes"></div>
   </div>
 </section>
-
-<dialog id="bio" aria-label="Advisory board bio"><button class="x" type="button" aria-label="Close">Close</button><div class="bio-in"></div></dialog>
-
-<section id="involved" aria-labelledby="inv-h">
+<span class="anchor" id="involved"></span>
+<section class="panel" id="involved-s" aria-labelledby="inv-h">
   <div class="seat">
     <img src="chairs-row-2x.jpg" alt="A row of empty chairs against a wall" loading="lazy">
     <div class="wrap rv"><h2 id="inv-h">There's a seat for you</h2><p class="lead">HIATUS is built by the people who join it. Here's how to be part of the story.</p></div>
@@ -473,67 +194,6 @@ form{grid-template-columns:minmax(0,1fr)}
     <p class="quote">“This above all: to thine own self be true.”<span>William Shakespeare</span></p>  </div>
 </footer>
 
-<script>
-{
-  const board = [
-    {n:"Mary Lou Belli",img:"belli",r:"Director, Elsbeth. Three-time Emmy nominee",b:["Mary Lou Belli currently directs Elsbeth on CBS. She was recently nominated for her third Primetime Emmy for Comedy Directing for The Ms. Pat Show, where she also serves as Executive Producer. She has been directing television for over 30 years in many genres, from sitcoms to procedurals to documentaries. The latter garnered her two LA Local Emmys. She is currently one of the Governors at the Academy of Television Arts & Sciences."]},
-    {n:"Patrick Cady, ASC",img:"cady",r:"Cinematographer and director, Bosch, Rectify",b:["Patrick “got hooked” working on set as the camera intern for Sir Roger Deakins ASC, BSC on the John Sayles film Passion Fish in 1991. A mere 10 years later he was the Director of Photography on Sayles’ Sunshine State, after shooting the Sundance winner Girlfight. He has also lensed features including The Lottery Ticket and Paint, as well as numerous TV series such as Cold Case, In Treatment, Suits and Bosch, and received an Emmy nomination for his cinematography on Insecure.","He has now moved to directing, starting on the highly regarded Rectify, which led to positive reviews in Vulture and the New York Times among others. He has also directed on Bosch, Bosch: Legacy and NCIS: Origins, and was a producer and director on Bad Robot’s Duster. He enjoys teaching workshops and being active in the Television Academy, the ASC and the Motion Picture Academy."],q:"I’m excited by the idea of teaching students on real sets helmed by seasoned pros. I think the genius is in using established stage plays as the source material, as it will help students understand how film is a unique art form, and will keep the pros focused on interpersonal stories. What a wonderful way to foster creativity and mentorship!"},
-    {n:"Wil Calhoun",img:"calhoun",r:"Playwright and TV writer-producer, Friends, Grace and Frankie",b:["Wil Calhoun began his writing career as a playwright with his first play, The Balcony Scene, produced at The Company of Angels Theatre in Los Angeles in 1990. It was later produced Off-Broadway at the Circle Rep Theatre in New York. His 25-year career as a television writer and producer includes work on many shows, including the hit comedies Friends and Grace and Frankie."],q:"In the mission statement for HIATUS, Nic and Jes write that they wish to “create meaningful mentorship opportunities for the next generation of storytellers.” When I began my career, I was one of “the next generation.” I learned so much from experienced writers, mentors really, who patiently and enthusiastically shared with me what they had been taught by the storytellers who came before them. And now it’s my turn. I see HIATUS as an invitation for me to be a part of a safe, collaborative community dedicated to helping young artists and I offer my full support."},
-    {n:"Hanelle Culpepper",img:"culpepper",r:"Director, Star Wars: The Acolyte, Matlock",b:["One of IndieWire’s TV directors to know, the energetic and unflappable Hanelle Culpepper has credits ranging from superhero action adventures to thrillers to genre films to character-driven dramas. She became the first woman to launch a new Star Trek series, earning an NAACP Image Award for her work in 2021. She was nominated again in 2022 for True Story starring Kevin Hart and Wesley Snipes, and in 2023 for The Last Days of Ptolemy Grey starring Samuel L. Jackson. For Paradise, she was nominated for a 2025 Black Reel Award for Outstanding Directing in a Drama Series, and for Matlock, a 2025 ASTRA Award for Best Directing in a Drama Series. Her other work includes Chicago P.D., NCIS: Origins and Star Wars: The Acolyte.","Hanelle is an alum of AFI’s Directing Workshop for Women, where her short A Single Rose garnered recognition at film festivals worldwide. Her TV directing career took off after she was selected for NBCUniversal’s Directing Initiative. In 2019 she earned a spot in the inaugural class of Sundance/WIF’s ReFrame, and Variety’s Inclusion Impact honor. She serves on the TV Academy’s Directors Peer Group Executive Committee, and as an alternate for the DGA’s National Board and Western Directors Council."]},
-    {n:"Stephen Fitzgibbon",img:"fitzgibbon",r:"Founder and producer, 1888 Productions",b:["Stephen is founder and producer at 1888 Productions. In addition to producing, he has extensive experience as a development, production and acquisitions executive, notably acquiring titles such as Winter’s Bone starring Jennifer Lawrence and Paweł Pawlikowski’s Oscar winner Ida.","As a producer he works across film, commercials and music videos. Recent highlights include Dolce & Gabbana with acclaimed DP Janusz Kamiński, Spotify Wrapped x Bad Bunny, Beats by Dre x Sha’Carri Richardson, which premiered during the NBA Finals, Apple’s documentary series Up Next, and videos for John Legend’s “Wonder Woman” and Charlie Puth’s “Loser.” Recent films include the US features Passing Through and Warm Blood and the Hugo Weaving-led Hearts and Bones, which premiered at the 2019 Toronto International Film Festival. His current slate includes Christopher Blauvelt’s Disco’s Out...Murder’s In! and Ramez Silyan’s SCUM!"]},
-    {n:"Richard Hicks",img:"hicks",r:"Casting director. Emmy winner, Game Change",b:["Casting director for film, television and theatre. Films include Hell or High Water, Gravity, Zero Dark Thirty, Hairspray, Lars and the Real Girl, Christopher Guest’s For Your Consideration and A Mighty Wind, Walter Salles’ On the Road and Ken Loach’s Bread and Roses. An Emmy winner for HBO’s Game Change, and a three-time nominee for Recount, Temple Grandin and Curb Your Enthusiasm. Upcoming: Ballard (Amazon series) and Heartland with Jessica Chastain (Netflix film).","A past president of the Casting Society and a founding member of the casting directors’ union, Richard currently serves as a governor of the Casting Directors branch at the Academy of Motion Picture Arts and Sciences."]},
-    {n:"Doug Jung",img:"jung",r:"Writer and showrunner, Chief of War, Star Trek Beyond",b:["A graduate of NYU’s film program, Doug most recently served as showrunner on Chief of War for Apple TV, starring Jason Momoa. His previous TV credits include Mindhunter for Netflix, Banshee for Cinemax and the Emmy-nominated drama Big Love for HBO. In film, he wrote Star Trek Beyond for Paramount Pictures, directed by Justin Lin and produced by J.J. Abrams. Before that, Doug wrote Confidence for Lionsgate, starring Dustin Hoffman, Paul Giamatti and Rachel Weisz, and contributed to The Cloverfield Paradox. He is currently showrunning the TV adaptation of Mass Effect at Amazon Studios."]},
-    {n:"Phil Klemmer",img:"",r:"Showrunner, DC’s Legends of Tomorrow",b:["Credited with over 350 episodes of television, Phil Klemmer was most recently the executive producer and showrunner of ABC’s The Company You Keep. Before that he was the co-creator and showrunner of DC’s Legends of Tomorrow (WB/CW), which ran for seven seasons.","Klemmer made his start in TV writing on Veronica Mars (UPN/CW), then worked on Chuck (NBC) and later co-created The Tomorrow People alongside Greg Berlanti and Julie Plec. Additional credits include Undercovers (NBC), Golden Boy (CBS) and Forever (ABC), plus the Golden Globe-nominated miniseries Political Animals (USA). Born in Winchester, Virginia, he studied Classics at Stanford and lives with his family in Los Angeles."],q:"There’s a feeling of helplessness that pervades the entertainment industry right now. Artists, who let’s be honest have never enjoyed a stable position in the world, feel like they are at the mercy of a business that is experiencing a terrifying transformation. You can blame corporate consolidation, the internet, AI, or all of the above. Or you can do what Jes and Nic have done, which is to band together as artists and focus on the essential art of storytelling, to celebrate the creativity that drew us all to the industry in the first place. And instead of bemoaning our industry’s decline, and believing that the golden age is behind us, to commit to becoming part of Hollywood’s rebirth, and safeguarding a future in which storytelling is controlled by artists, not companies."},
-    {n:"John Carroll Lynch",img:"lynch",r:"Actor and director",b:[]},
-    {n:"Tim McNeil",img:"mcneil",r:"Writer, director and actor. Stella Adler Academy faculty",b:["Timothy McNeil is a writer, director and actor. Best of the McFarlands is his second collaboration with John Carroll Lynch, after directing his first feature film, Anything, starring John, Matt Bomer and Maura Tierney. Other screenplays in development include Christmas Morning, Toughie, Purplish and Freddie’s Dead.","Tim has had over 30 of his plays produced, including the stage version of Anything (Best Production of 2008, LADCC), Isaac Babel and the Black Sea, Machu Picchu, Tx., Supernova, Los Muertos, Crane, Ms. and Margaret. He has directed over 30 plays, including Hamlet and Who’s Afraid of Virginia Woolf, and acted in over 50 film and television shows, including Forrest Gump, Contact, Starship Troopers and Seinfeld, and over 75 plays. A proud member of The Lab Theater, he has been on the faculty of the Stella Adler Academy of Acting Los Angeles since 1999."]},
-    {n:"Bethany Rooney",img:"rooney",r:"Director, 250+ episodes. Co-author, Directors Tell the Story",b:["Bethany Rooney began her directing career on the iconic 1980s series St. Elsewhere, where she served as associate producer. She has since directed nine TV movies and more than 250 episodes of prime-time narrative shows, most recently Doc, Criminal Minds: Evolution, Chicago Med and Tracker. She also served as producing director on Bull and The Originals, and has directed Oscar winners and Emmy contenders including Denzel Washington, Hilary Swank, Mariska Hargitay, Angela Bassett, George Clooney, Alfre Woodard, Felicity Huffman, Sally Field and Robert Downey Jr.","She has served the Directors Guild of America as a member of the National Board, co-chair of the Women’s Steering Committee and member of the Western Directors Council. She co-created two of the industry’s leading diversity director training programs, at Warner Bros. (2012) and the DGA’s Directors Development Initiative (2015). With Mary Lou Belli she co-wrote the directing craft textbook Directors Tell the Story, which she uses when teaching the DGA DDI, WB Access Craft Intensive, the Disney-ABC Directors Workshop and the NBCUniversal Launch program. The third edition was published in 2025."],q:"The recent contraction of the entertainment industry in Hollywood has left all its workers, no matter what they do, feeling bereft and afraid. Jes Macallan and Nic Bishop took it upon themselves, starting from scratch, to create a company and a method that supplied work and encouraged creativity, accompanied by paychecks! How could anyone not support that?"}
-  ];
-  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const initials = n => n.replace(/,.*/,"").split(" ").filter(w => w.length > 1).map(w => w[0]).filter((c,i,a) => i === 0 || i === a.length - 1).join("");
-  const face = (p, cls) => p.img ? `<img class="${cls}" src="board-${p.img}.jpg" alt="" loading="lazy">` : `<div class="${cls} ph" aria-hidden="true"><span>${esc(initials(p.n))}</span></div>`;
-  document.getElementById("board").innerHTML = board.map((p,i) =>
-    `<li><button class="card" type="button" data-i="${i}" aria-haspopup="dialog">${face(p,"shot")}<span class="cn">${esc(p.n)}</span><span class="cr">${esc(p.r)}</span></button></li>`
-  ).join("");
-  document.getElementById("quotes").innerHTML = board.filter(p => p.q).map(p =>
-    `<figure class="q"><blockquote>${esc(p.q)}</blockquote><figcaption>${face(p,"qs")}<span><b>${esc(p.n)}</b>${esc(p.r)}</span></figcaption></figure>`
-  ).join("");
-  const dlg = document.getElementById("bio");
-  const open = i => {
-    const p = board[i];
-    dlg.querySelector(".bio-in").innerHTML = `${face(p,"bshot")}<div><h3>${esc(p.n)}</h3><p class="role">${esc(p.r)}</p>${p.b.length ? p.b.map(t => `<p>${esc(t)}</p>`).join("") : `<p class="mute">Full bio coming soon.</p>`}${p.q ? `<blockquote class="bq">${esc(p.q)}</blockquote>` : ""}</div>`;
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
-  };
-  document.getElementById("board").addEventListener("click", e => { const b = e.target.closest(".card"); if (b) open(+b.dataset.i); });
-  dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest(".x")) dlg.close(); });
-
-  const fitRules = () => document.querySelectorAll("img.rule").forEach(r => {
-    let h = r.nextElementSibling; if (!h || !/^H[1-3]$/.test(h.tagName)) return;
-    const rg = document.createRange(); rg.selectNodeContents(h);
-    const w = rg.getBoundingClientRect().width; if (!w) return;
-    r.style.width = Math.round(w) + "px"; r.style.height = Math.max(3, Math.round(w * .0085)) + "px";
-    if (getComputedStyle(h).textAlign === "center") { r.style.marginInline = "auto"; }
-  });
-  fitRules(); addEventListener("resize", fitRules); if (document.fonts) document.fonts.ready.then(fitRules);
-  const form = document.getElementById("f");
-  const sent = document.getElementById("sent");
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const name = document.getElementById("f-name").value.trim();
-    const email = document.getElementById("f-email").value.trim();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-      sent.textContent = "Please add your name and a valid email.";
-    } else {
-      sent.textContent = "Thanks, " + name + ". This prototype doesn't send messages yet, so please email HIATUSforartists@gmail.com for now.";
-      form.reset();
-    }
-    sent.style.display = "block";
-  });
-  const nav = document.getElementById("nav");
-  const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
-  addEventListener("scroll", onScroll, {passive:true}); onScroll();
-  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"}) : null;
-  document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
-}
-</script>
+<script src="site.js"></script>
 </body>
 </html>
