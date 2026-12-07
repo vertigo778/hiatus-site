@@ -462,3 +462,53 @@ form{grid-template-columns:minmax(0,1fr)}
 .bpage::before{background:linear-gradient(180deg,rgba(6,10,18,.75),rgba(6,10,18,.55) 50%,rgba(6,10,18,.85))}
 /* Why they're with us: same calm backdrop */
 .words>img{opacity:.04}
+
+/* ===== client notes, round 2 ===== */
+/* gold rule sits right on top of its heading */
+.rule{margin:0 0 -3px}
+.shead .rule,.phead .rule{margin-bottom:-3px}
+/* a gold line over the word HIATUS, wherever it appears as the logo word */
+.lw{position:relative;display:inline-block}
+.lw::before{content:"";position:absolute;left:0;right:0;top:-.1em;height:max(2px,.07em);background:url(rule.png) 0 0/100% 100% no-repeat}
+.logo.lw{padding-top:0}
+.logo.lw::before{right:.3em;top:-.12em}
+.mission .lead .lw::before{right:.04em}
+/* title page: words centred under their letters, logline bright and left aligned */
+.words-row span{position:relative}
+.words-row span:nth-child(1){left:calc(var(--w)*.0070)}
+.words-row span:nth-child(2){left:calc(var(--w)*.0065)}
+.words-row span:nth-child(3){left:calc(var(--w)*-.0040)}
+.words-row span:nth-child(4){left:calc(var(--w)*-.0040)}
+.words-row span:nth-child(5){left:calc(var(--w)*.0015)}
+.words-row span:nth-child(6){left:calc(var(--w)*.0065)}
+.hero .copy{--w:min(86vw,1320px)}
+.hero .lead{color:var(--ink);text-align:left;margin-inline:0;max-width:none;width:min(var(--w),64ch);margin-left:max(0px,calc((100% - var(--w))/2))}
+/* mission: left aligned block */
+.mission .wrap{text-align:left}
+.mission .lead,.mission .blend{margin-inline:0}
+/* Why Plays: text left, three points right, stage backdrop */
+.plays>.bg{opacity:.26;filter:none;transform:none;object-position:center 60%}
+.plays::before{background:linear-gradient(180deg,rgba(6,10,18,.78),rgba(6,10,18,.55) 45%,rgba(6,10,18,.85))}
+.plays .lead,.plays .mute{font-size:clamp(17px,1.35vw,19px);font-weight:300;color:var(--ink);line-height:1.6;margin-bottom:16px}
+.plays .points{margin:0}
+.plays .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}
+@media(max-height:800px) and (min-width:961px){.plays .lead,.plays .mute{font-size:16px}}
+@media(max-width:960px){.plays .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.plays .lead,.plays .mute{font-size:16px}.plays .points{display:grid}}
+/* How it works: bigger act labels */
+.how .act{font-size:clamp(19px,1.7vw,24px);margin-bottom:10px}
+@media(max-width:720px){.how .act{font-size:17px;margin-bottom:4px}}
+/* Three impacts: left aligned columns */
+.three>div{text-align:left}
+.three svg{margin:0 0 18px}
+.three p{margin:0}
+/* founders slide: bigger link */
+.people .more{font-size:clamp(22px,2.2vw,30px);margin-top:4px}
+/* seat slide: HIATUS word */
+.hiatus-w{font-family:"Special Elite",Courier,monospace;font-weight:400;color:var(--gold);font-size:1.2em;letter-spacing:.04em;line-height:1}
+.hiatus-w::before{right:.04em}
+/* footer partners: left aligned text */
+.sheet-t{text-align:left}
+.sheet-t p{margin:0 0 18px}
+.sheet-t p:last-child{margin-bottom:0}
+@media(max-width:720px){.sheet-t{text-align:left}}
