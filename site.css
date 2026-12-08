@@ -513,6 +513,6 @@ form{grid-template-columns:minmax(0,1fr)}
 .sheet-t p:last-child{margin-bottom:0}
 @media(max-width:720px){.sheet-t{text-align:left}}
 /* How slide: on-location film set photo */
-.how>img{height:100%;object-position:center 55%;opacity:.3;-webkit-mask-image:none;mask-image:none}
-.how::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,18,.85),rgba(6,10,18,.7) 45%,rgba(6,10,18,.92))}
+.how>img{height:100%;object-position:center 55%;opacity:.2;filter:grayscale(.6) blur(2px);-webkit-mask-image:none;mask-image:none}
+.how::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,10,18,.88),rgba(6,10,18,.78) 45%,rgba(6,10,18,.94))}
 .how>img{z-index:0}
